@@ -1,0 +1,2532 @@
+{
+  "_meta": {
+    "title": "The Vault (د والت) — reference data",
+    "version": "1.0.0",
+    "generated_on": "2026-11-29",
+    "companion_files": [
+      "schema.sql",
+      "openapi.yaml"
+    ],
+    "sources": [
+      "v3/v3.js (strings T.en / T.fa, TIMES, ZONE, FEATURE, EV, W, GUESTS — copied verbatim)",
+      "owners’ operations app data.js (zone numbering and Persian zone names, staff roles)",
+      "handoff/README.md"
+    ],
+    "currency": "Toman (integer). Gateways take Rial = Toman × 10.",
+    "timezone": "Asia/Tehran",
+    "dates": "Gregorian ISO 8601; the client renders the Persian calendar.",
+    "placeholders": "Every field named is_placeholder / *_is_placeholder, every capacity and every money figure under settings marked \"placeholder\" is a guess for development only. The owners have not decided these numbers.",
+    "loading": "Load in this order: settings → club_years → content_blocks → zones → time_slots → zone_slots → concierge topics/options → house_rules → home → events. demo_fixtures is for local/staging only, never production."
+  },
+  "club": {
+    "name": {
+      "fa": "د والت",
+      "en": "The Vault"
+    },
+    "tagline": {
+      "fa": "جایی که ارزش نگه‌داشته می‌شود.",
+      "en": "Where value is kept."
+    },
+    "kind": {
+      "fa": "باشگاه خصوصی اعضا",
+      "en": "A private members’ club"
+    },
+    "address": {
+      "fa": "خیابان مریم، تهران",
+      "en": "Maryam St, Tehran"
+    },
+    "coordinates": {
+      "lat": 35.6833,
+      "lng": 51.4167,
+      "note": "35°41′ N, 51°25′ E as printed on the title page"
+    },
+    "hours": {
+      "opens": "08:00",
+      "closes": "02:00",
+      "label": {
+        "fa": "۰۸:۰۰ تا ۰۲:۰۰",
+        "en": "08:00 – 02:00"
+      }
+    },
+    "timezone": "Asia/Tehran",
+    "minimum_age": 15
+  },
+  "settings": [
+    {
+      "key": "booking.horizon_days",
+      "value": 182,
+      "description": "Bookings up to six months ahead (HORIZON in v3.js)."
+    },
+    {
+      "key": "booking.party_min",
+      "value": 1
+    },
+    {
+      "key": "booking.party_max",
+      "value": 8,
+      "description": "Party size includes the member."
+    },
+    {
+      "key": "club.hours",
+      "value": {
+        "opens": "08:00",
+        "closes": "02:00"
+      }
+    },
+    {
+      "key": "concierge.night_window",
+      "value": {
+        "from": "02:00",
+        "to": "09:00"
+      },
+      "description": "Night auto-reply window, Asia/Tehran."
+    },
+    {
+      "key": "concierge.short_notice_hours",
+      "value": 2,
+      "description": "Less notice than this → yellow (manager approval) for external arrangements."
+    },
+    {
+      "key": "concierge.green_cap_toman",
+      "value": 30000000,
+      "is_placeholder": true,
+      "description": "Gifts and spending above this need the manager (yellow). Owners’ decision; the ops app suggests tying it to last month’s average bill for a table of four."
+    },
+    {
+      "key": "wallet.default_floor_toman",
+      "value": 100000000,
+      "is_placeholder": true,
+      "description": "Default charge floor for new members (prototype figure)."
+    },
+    {
+      "key": "wallet.default_joining_fee_toman",
+      "value": 250000000,
+      "is_placeholder": true,
+      "description": "Prototype figure; owners’ decision."
+    },
+    {
+      "key": "wallet.near_floor_ratio",
+      "value": 1.5,
+      "description": "near_floor when balance < floor × ratio (as in v3.js)."
+    },
+    {
+      "key": "wallet.top_up_presets_toman",
+      "value": [
+        50000000,
+        100000000,
+        200000000,
+        500000000
+      ],
+      "description": "Amount buttons on the top-up sheet (AMTS in v3.js)."
+    },
+    {
+      "key": "auth.otp_length",
+      "value": 4
+    },
+    {
+      "key": "auth.otp_ttl_seconds",
+      "value": 120
+    },
+    {
+      "key": "auth.otp_max_attempts",
+      "value": 5
+    },
+    {
+      "key": "auth.otp_resend_seconds",
+      "value": 30
+    },
+    {
+      "key": "auth.reset_token_ttl_seconds",
+      "value": 600
+    },
+    {
+      "key": "auth.password_min_length",
+      "value": 6
+    },
+    {
+      "key": "auth.rate_limits",
+      "value": {
+        "otp_per_number_per_10min": 3,
+        "otp_per_number_per_day": 10,
+        "otp_per_ip_per_hour": 20,
+        "login_failures_before_delay": 5,
+        "login_delay_start_seconds": 30,
+        "login_delay_max_seconds": 900,
+        "login_per_ip_per_15min": 30,
+        "applications_per_ip_per_day": 5
+      },
+      "is_placeholder": true
+    },
+    {
+      "key": "session.member",
+      "value": {
+        "ttl_days": 30,
+        "idle_days": 14
+      },
+      "is_placeholder": true
+    },
+    {
+      "key": "session.staff",
+      "value": {
+        "ttl_hours": 12,
+        "idle_minutes": 30
+      },
+      "is_placeholder": true
+    },
+    {
+      "key": "event.default_rsvp_deadline_hours",
+      "value": 24,
+      "is_placeholder": true
+    },
+    {
+      "key": "guests.potential_after_invitations",
+      "value": 2,
+      "description": "A guest invited more than this many nights by the same member goes on the potential-members list."
+    },
+    {
+      "key": "payments.gateway",
+      "value": "zarinpal",
+      "is_placeholder": true,
+      "description": "Any Shaparak PSP (Zarinpal, SEP, Behpardakht…); needs the club’s business registration and eNamad."
+    }
+  ],
+  "club_years": [
+    {
+      "year": 1404,
+      "starts_on": "2025-03-21",
+      "ends_on": "2026-03-20"
+    },
+    {
+      "year": 1405,
+      "starts_on": "2026-03-21",
+      "ends_on": "2027-03-20"
+    },
+    {
+      "year": 1406,
+      "starts_on": "2027-03-21",
+      "ends_on": "2028-03-19"
+    },
+    {
+      "year": 1407,
+      "starts_on": "2028-03-20",
+      "ends_on": "2029-03-19"
+    },
+    {
+      "year": 1408,
+      "starts_on": "2029-03-20",
+      "ends_on": "2030-03-20"
+    },
+    {
+      "year": 1409,
+      "starts_on": "2030-03-21",
+      "ends_on": "2031-03-20"
+    },
+    {
+      "year": 1410,
+      "starts_on": "2031-03-21",
+      "ends_on": "2032-03-19"
+    },
+    {
+      "year": 1411,
+      "starts_on": "2032-03-20",
+      "ends_on": "2033-03-19"
+    },
+    {
+      "year": 1412,
+      "starts_on": "2033-03-20",
+      "ends_on": "2034-03-20"
+    },
+    {
+      "year": 1413,
+      "starts_on": "2034-03-21",
+      "ends_on": "2035-03-20"
+    },
+    {
+      "year": 1414,
+      "starts_on": "2035-03-21",
+      "ends_on": "2036-03-19"
+    }
+  ],
+  "content_blocks": [
+    {
+      "key": "concierge.night_reply",
+      "fa": "پیام شما دریافت شد. همکاران ما از ساعت نُه صبح پیگیری می‌کنند و خبر می‌دهند.",
+      "en": "Your message has been received. Our team follows up from nine in the morning and will let you know."
+    },
+    {
+      "key": "concierge.also",
+      "fa": "و بی‌آنکه دوباره فکرش را بکنید: پیک، خشک‌شویی و خیاط، معرفی پزشک، نگهداری از حیوان خانگی.",
+      "en": "Also, without a second thought: a courier, dry-cleaning and the tailor, a doctor’s introduction, care for a pet."
+    },
+    {
+      "key": "concierge.humidor_note",
+      "fa": "در رطوبت ۷۰٪ و دمای ۱۸ درجه نگه داشته می‌شود. کلید نزد مسئول هیومیدور است.",
+      "en": "Kept at 70% humidity and 18°C. The keeper holds the key."
+    },
+    {
+      "key": "rules.intro",
+      "fa": "چند قانون کوتاه برای هر عضو و هر مهمان، بی‌استثنا.",
+      "en": "A few short rules for every member and every guest, with no exceptions at the door."
+    },
+    {
+      "key": "rules.house_line",
+      "fa": "خیابان مریم، تهران؛ از ۰۸:۰۰ تا ۰۲:۰۰",
+      "en": "Maryam St, Tehran · 08:00 – 02:00"
+    },
+    {
+      "key": "wallet.floor_near",
+      "fa": "شارژ شما به کفِ خود نزدیک است. هر وقت مناسب بود شارژ کنید، یا هر بار جداگانه تسویه کنید. در شب‌های شما چیزی تغییر نمی‌کند.",
+      "en": "Your charge is close to its floor. Top up whenever it suits you, or settle each visit as it comes. Nothing about your evenings changes."
+    },
+    {
+      "key": "wallet.floor_below",
+      "fa": "شارژ شما از کفِ خود پایین‌تر است. هر وقت مناسب بود شارژ کنید، یا هر بار جداگانه تسویه کنید. در شب‌های شما چیزی تغییر نمی‌کند.",
+      "en": "Your charge is below its floor. Top up whenever it suits you, or settle each visit as it comes. Nothing about your evenings changes."
+    },
+    {
+      "key": "wallet.roll_note",
+      "fa": "شارژِ مصرف‌نشده به سال بعد منتقل می‌شود و هرگز از بین نمی‌رود. حداقل خرجی در کار نیست.",
+      "en": "Unused charge rolls into next year and is never forfeited. There is no minimum spend."
+    },
+    {
+      "key": "wallet.guest_note",
+      "fa": "مهمان هرگز پرداخت نمی‌کند؛ هزینهٔ مهمان‌ها از شارژ شما کم می‌شود.",
+      "en": "Guests never pay. What they enjoy comes off your charge."
+    },
+    {
+      "key": "wallet.top_up_note",
+      "fa": "پس از تأیید واحد مالی به شارژ شما افزوده می‌شود.",
+      "en": "Added to your charge once the finance desk confirms."
+    },
+    {
+      "key": "home.issue_no",
+      "fa": "214",
+      "en": "214",
+      "description": "Nº 214 on the cover; the season is computed from the Persian month."
+    }
+  ],
+  "zones": [
+    {
+      "id": 1,
+      "key": "entrance_valet",
+      "name": {
+        "fa": "ورودی و ولت",
+        "en": "Entrance & valet"
+      },
+      "booking_mode": "not_bookable",
+      "bookable_in_app": false,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "none",
+      "is_silent": false,
+      "physical_capacity": null,
+      "app": null
+    },
+    {
+      "id": 2,
+      "key": "threshold_door",
+      "name": {
+        "fa": "آستانه و در",
+        "en": "Threshold & door"
+      },
+      "booking_mode": "not_bookable",
+      "bookable_in_app": false,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "none",
+      "is_silent": false,
+      "physical_capacity": null,
+      "app": null
+    },
+    {
+      "id": 3,
+      "key": "reception_bench",
+      "name": {
+        "fa": "پذیرش و نیمکت انتظار",
+        "en": "Reception & waiting bench"
+      },
+      "booking_mode": "not_bookable",
+      "bookable_in_app": false,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "none",
+      "is_silent": false,
+      "physical_capacity": null,
+      "app": null
+    },
+    {
+      "id": 4,
+      "key": "restrooms_retouch",
+      "name": {
+        "fa": "سرویس و ری‌تاچ",
+        "en": "Restrooms & retouch"
+      },
+      "booking_mode": "not_bookable",
+      "bookable_in_app": false,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "none",
+      "is_silent": false,
+      "physical_capacity": null,
+      "app": null
+    },
+    {
+      "id": 5,
+      "key": "lounge",
+      "name": {
+        "fa": "نشیمن / لانژ",
+        "en": "The lounge"
+      },
+      "booking_mode": "app",
+      "bookable_in_app": true,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "none",
+      "is_silent": false,
+      "physical_capacity": 40,
+      "app": {
+        "title": {
+          "fa": "لانژ",
+          "en": "The lounge"
+        },
+        "blurb": {
+          "fa": "قلب باشگاه. میزی برای شب نگه دارید.",
+          "en": "The heart of the club. Hold a table for the evening."
+        },
+        "image_key": "lounge",
+        "slug": {
+          "fa": "داخلی. لانژ — شب",
+          "en": "Int. The lounge — evening"
+        },
+        "cta": {
+          "fa": "نگه داشتن میز",
+          "en": "Hold a table"
+        },
+        "prototype_room_index": 0,
+        "order": 1
+      },
+      "note": "The heart of the club."
+    },
+    {
+      "id": 6,
+      "key": "meeting_room",
+      "name": {
+        "fa": "اتاق جلسه — درِ مخفی",
+        "en": "Meeting room behind the hidden door"
+      },
+      "booking_mode": "concierge_only",
+      "bookable_in_app": false,
+      "is_confidential": true,
+      "exclusive_use": true,
+      "smoking": "none",
+      "is_silent": false,
+      "physical_capacity": 8,
+      "app": null,
+      "note": "Bookable only through the concierge. Operational records carry an opaque reference only: no member or guest names."
+    },
+    {
+      "id": 7,
+      "key": "concierge_room",
+      "name": {
+        "fa": "اتاق کانسیرج و رَک",
+        "en": "Concierge room & rack"
+      },
+      "booking_mode": "not_bookable",
+      "bookable_in_app": false,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "none",
+      "is_silent": false,
+      "physical_capacity": null,
+      "app": null,
+      "note": "Staff only. The member database stays inside the building."
+    },
+    {
+      "id": 8,
+      "key": "bar_humidor",
+      "name": {
+        "fa": "بار و هیومیدور",
+        "en": "Bar & humidor"
+      },
+      "booking_mode": "app",
+      "bookable_in_app": true,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "cigars_only",
+      "is_silent": false,
+      "physical_capacity": 14,
+      "app": {
+        "title": {
+          "fa": "بار و هیومیدور",
+          "en": "Bar & humidor"
+        },
+        "blurb": {
+          "fa": "سیگار برگ فقط اینجا نگه داشته و کشیده می‌شود.",
+          "en": "Cigars are kept and smoked here, and nowhere else."
+        },
+        "image_key": "humidor-room",
+        "slug": {
+          "fa": "داخلی. بار و هیومیدور — بعد از شام",
+          "en": "Int. Bar & humidor — after dinner"
+        },
+        "cta": null,
+        "prototype_room_index": 3,
+        "order": 2
+      },
+      "note": "Cigars are smoked here and nowhere else."
+    },
+    {
+      "id": 9,
+      "key": "art_corridor",
+      "name": {
+        "fa": "کریدور هنر",
+        "en": "Art corridor"
+      },
+      "booking_mode": "not_bookable",
+      "bookable_in_app": false,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "none",
+      "is_silent": true,
+      "physical_capacity": null,
+      "app": null,
+      "note": "Silent. Used for exhibitions and previews (events)."
+    },
+    {
+      "id": 10,
+      "key": "sushi_counter",
+      "name": {
+        "fa": "کانتر سوشی",
+        "en": "Sushi counter"
+      },
+      "booking_mode": "app",
+      "bookable_in_app": true,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "none",
+      "is_silent": false,
+      "physical_capacity": 8,
+      "app": {
+        "title": {
+          "fa": "کانتر سوشی",
+          "en": "The sushi counter"
+        },
+        "blurb": {
+          "fa": "هشت صندلی روبه‌روی ایتامه.",
+          "en": "Eight seats in front of the itamae."
+        },
+        "image_key": "sushi",
+        "slug": {
+          "fa": "داخلی. کانتر سوشی — دیروقت",
+          "en": "Int. Sushi counter — late"
+        },
+        "cta": null,
+        "prototype_room_index": 2,
+        "order": 3
+      },
+      "note": "Eight seats in front of the itamae."
+    },
+    {
+      "id": 11,
+      "key": "dining_room",
+      "name": {
+        "fa": "سالن غذاخوری",
+        "en": "Dining room"
+      },
+      "booking_mode": "app",
+      "bookable_in_app": true,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "none",
+      "is_silent": false,
+      "physical_capacity": 60,
+      "app": {
+        "title": {
+          "fa": "سالن غذاخوری",
+          "en": "The dining room"
+        },
+        "blurb": {
+          "fa": "یک سالن، یک سرویس. ناهار، و شام سر میز سرآشپز.",
+          "en": "One room, one service. Lunch, and dinner at the chef’s table."
+        },
+        "image_key": "dining",
+        "slug": {
+          "fa": "داخلی. سالن غذاخوری — غروب",
+          "en": "Int. Dining room — evening"
+        },
+        "cta": null,
+        "prototype_room_index": 1,
+        "order": 4
+      },
+      "note": "One room, one service. The chef’s table (tonight’s feature) is booked separately against its own seats."
+    },
+    {
+      "id": 12,
+      "key": "terrace",
+      "name": {
+        "fa": "بالکن / تراس",
+        "en": "Terrace / balcony"
+      },
+      "booking_mode": "app",
+      "bookable_in_app": true,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "smoking_no_cigars",
+      "is_silent": false,
+      "physical_capacity": 24,
+      "app": {
+        "title": {
+          "fa": "بالکن / تراس",
+          "en": "The terrace"
+        },
+        "blurb": {
+          "fa": "فضای باز بالای شهر، با شام.",
+          "en": "Open air above the city. Dinner served."
+        },
+        "image_key": "terrace",
+        "slug": {
+          "fa": "خارجی. بالکن / تراس — شب",
+          "en": "Ext. Terrace — night"
+        },
+        "cta": null,
+        "prototype_room_index": 4,
+        "order": 5
+      },
+      "note": "Open air, dinner served; smoking is allowed here (cigars only in zone 8)."
+    },
+    {
+      "id": 13,
+      "key": "japanese_garden",
+      "name": {
+        "fa": "باغ ژاپنی",
+        "en": "Japanese garden"
+      },
+      "booking_mode": "house_offer",
+      "bookable_in_app": false,
+      "is_confidential": false,
+      "exclusive_use": false,
+      "smoking": "none",
+      "is_silent": false,
+      "physical_capacity": null,
+      "app": {
+        "order": 6,
+        "title": {
+          "fa": "باغ ژاپنی",
+          "en": "The Japanese garden"
+        },
+        "blurb": {
+          "fa": "کمیاب‌ترین فضای خانه. نه رزرو می‌شود و نه فروخته؛ خانه گاه‌به‌گاه آن را پیشکش می‌کند.",
+          "en": "The rarest room in the house. It is never booked and never sold; the house offers it, now and then."
+        },
+        "cta": {
+          "fa": "پرسیدن از کانسیرج",
+          "en": "Ask the concierge"
+        },
+        "slug": {
+          "fa": "خارجی. باغ — غروب",
+          "en": "Ext. The garden — dusk"
+        },
+        "image_key": "garden",
+        "prototype_room_index": null,
+        "action": "concierge_topic:japanese_garden"
+      },
+      "note": "Never booked, never sold, no price. Offered by the house; members can only ask the concierge."
+    }
+  ],
+  "time_slots": [
+    {
+      "time": "12:30",
+      "service": "lunch",
+      "position": 1
+    },
+    {
+      "time": "14:00",
+      "service": "lunch",
+      "position": 2
+    },
+    {
+      "time": "19:30",
+      "service": "dinner",
+      "position": 3
+    },
+    {
+      "time": "20:30",
+      "service": "dinner",
+      "position": 4
+    },
+    {
+      "time": "21:30",
+      "service": "dinner",
+      "position": 5
+    },
+    {
+      "time": "22:30",
+      "service": "dinner",
+      "position": 6
+    }
+  ],
+  "zone_slots": [
+    {
+      "zone_id": 5,
+      "time": "12:30",
+      "covers": 40,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 5,
+      "time": "14:00",
+      "covers": 40,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 5,
+      "time": "19:30",
+      "covers": 40,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 5,
+      "time": "20:30",
+      "covers": 40,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 5,
+      "time": "21:30",
+      "covers": 40,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 5,
+      "time": "22:30",
+      "covers": 40,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 6,
+      "time": "12:30",
+      "covers": 8,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 6,
+      "time": "14:00",
+      "covers": 8,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 6,
+      "time": "19:30",
+      "covers": 8,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 6,
+      "time": "20:30",
+      "covers": 8,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 6,
+      "time": "21:30",
+      "covers": 8,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 6,
+      "time": "22:30",
+      "covers": 8,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 8,
+      "time": "12:30",
+      "covers": 14,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 8,
+      "time": "14:00",
+      "covers": 14,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 8,
+      "time": "19:30",
+      "covers": 14,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 8,
+      "time": "20:30",
+      "covers": 14,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 8,
+      "time": "21:30",
+      "covers": 14,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 8,
+      "time": "22:30",
+      "covers": 14,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 10,
+      "time": "12:30",
+      "covers": 8,
+      "is_placeholder": false
+    },
+    {
+      "zone_id": 10,
+      "time": "14:00",
+      "covers": 8,
+      "is_placeholder": false
+    },
+    {
+      "zone_id": 10,
+      "time": "19:30",
+      "covers": 8,
+      "is_placeholder": false
+    },
+    {
+      "zone_id": 10,
+      "time": "20:30",
+      "covers": 8,
+      "is_placeholder": false
+    },
+    {
+      "zone_id": 10,
+      "time": "21:30",
+      "covers": 8,
+      "is_placeholder": false
+    },
+    {
+      "zone_id": 10,
+      "time": "22:30",
+      "covers": 8,
+      "is_placeholder": false
+    },
+    {
+      "zone_id": 11,
+      "time": "12:30",
+      "covers": 60,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 11,
+      "time": "14:00",
+      "covers": 60,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 11,
+      "time": "19:30",
+      "covers": 60,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 11,
+      "time": "20:30",
+      "covers": 60,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 11,
+      "time": "21:30",
+      "covers": 60,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 11,
+      "time": "22:30",
+      "covers": 60,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 12,
+      "time": "12:30",
+      "covers": 24,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 12,
+      "time": "14:00",
+      "covers": 24,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 12,
+      "time": "19:30",
+      "covers": 24,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 12,
+      "time": "20:30",
+      "covers": 24,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 12,
+      "time": "21:30",
+      "covers": 24,
+      "is_placeholder": true
+    },
+    {
+      "zone_id": 12,
+      "time": "22:30",
+      "covers": 24,
+      "is_placeholder": true
+    }
+  ],
+  "zone_slots_note": "Covers per slot, the member included. PLACEHOLDERS except the sushi counter (8 seats, confirmed). Zone 6 is exclusive_use: one meeting per slot.",
+  "concierge": {
+    "line": {
+      "fa": "انتخاب کنید، انجام می‌شود. یک خط، شبانه‌روز.",
+      "en": "Choose, and it is done. One line, day and night."
+    },
+    "topics": [
+      {
+        "topic": "table_anywhere",
+        "position": 1,
+        "in_index": true,
+        "title": {
+          "fa": "میز در هر جای شهر",
+          "en": "A table, anywhere"
+        },
+        "subtitle": {
+          "fa": "رستوران‌ها، در تهران و فراتر از آن",
+          "en": "Restaurants in the city and beyond"
+        },
+        "note": null,
+        "image_key": "table",
+        "default_tier": "green",
+        "is_external": true,
+        "options": [
+          {
+            "key": "tonight",
+            "position": 1,
+            "label": {
+              "fa": "امشب",
+              "en": "Tonight"
+            },
+            "is_short_notice": true
+          },
+          {
+            "key": "tomorrow",
+            "position": 2,
+            "label": {
+              "fa": "فردا",
+              "en": "Tomorrow"
+            },
+            "is_short_notice": false
+          },
+          {
+            "key": "this_weekend",
+            "position": 3,
+            "label": {
+              "fa": "آخر هفته",
+              "en": "This weekend"
+            },
+            "is_short_notice": false
+          }
+        ]
+      },
+      {
+        "topic": "room6_or_house_table",
+        "position": 2,
+        "in_index": true,
+        "title": {
+          "fa": "اتاق ۶، یا میزی در خانه",
+          "en": "Room 6, or a table here"
+        },
+        "subtitle": {
+          "fa": "در خود خانه، بی‌سروصدا",
+          "en": "In the house, arranged quietly"
+        },
+        "note": {
+          "fa": "اتاق ۶ برای دیدارهایی است که میان خودتان می‌ماند. فقط کانسیرج آن را هماهنگ می‌کند.",
+          "en": "Room 6 is for meetings that stay between you. It is arranged only through the concierge."
+        },
+        "image_key": "jibdoor",
+        "default_tier": "green",
+        "is_external": false,
+        "options": [
+          {
+            "key": "today",
+            "position": 1,
+            "label": {
+              "fa": "امروز",
+              "en": "Today"
+            },
+            "is_short_notice": false
+          },
+          {
+            "key": "tomorrow",
+            "position": 2,
+            "label": {
+              "fa": "فردا",
+              "en": "Tomorrow"
+            },
+            "is_short_notice": false
+          },
+          {
+            "key": "this_week",
+            "position": 3,
+            "label": {
+              "fa": "همین هفته",
+              "en": "This week"
+            },
+            "is_short_notice": false
+          }
+        ]
+      },
+      {
+        "topic": "car_and_driver",
+        "position": 3,
+        "in_index": true,
+        "title": {
+          "fa": "ماشین و راننده",
+          "en": "Car and driver"
+        },
+        "subtitle": {
+          "fa": "دمِ در، یا برای تمام شب",
+          "en": "To the door, or for the evening"
+        },
+        "note": null,
+        "image_key": "car",
+        "default_tier": "green",
+        "is_external": false,
+        "options": [
+          {
+            "key": "now",
+            "position": 1,
+            "label": {
+              "fa": "همین حالا",
+              "en": "Now"
+            },
+            "is_short_notice": true
+          },
+          {
+            "key": "in_30_minutes",
+            "position": 2,
+            "label": {
+              "fa": "۳۰ دقیقهٔ دیگر",
+              "en": "In 30 minutes"
+            },
+            "is_short_notice": true
+          },
+          {
+            "key": "later_tonight",
+            "position": 3,
+            "label": {
+              "fa": "آخر شب",
+              "en": "Later tonight"
+            },
+            "is_short_notice": false
+          }
+        ],
+        "tier_note": "The house’s own drivers: green even at short notice."
+      },
+      {
+        "topic": "flowers_and_gifts",
+        "position": 4,
+        "in_index": true,
+        "title": {
+          "fa": "گل و هدیه",
+          "en": "Flowers and gifts"
+        },
+        "subtitle": {
+          "fa": "انتخاب و ارسال",
+          "en": "Chosen and delivered"
+        },
+        "note": null,
+        "image_key": "gift",
+        "default_tier": "green",
+        "is_external": true,
+        "options": [
+          {
+            "key": "today",
+            "position": 1,
+            "label": {
+              "fa": "امروز",
+              "en": "Today"
+            },
+            "is_short_notice": true
+          },
+          {
+            "key": "tomorrow",
+            "position": 2,
+            "label": {
+              "fa": "فردا",
+              "en": "Tomorrow"
+            },
+            "is_short_notice": false
+          },
+          {
+            "key": "no_hurry",
+            "position": 3,
+            "label": {
+              "fa": "عجله‌ای نیست",
+              "en": "No hurry"
+            },
+            "is_short_notice": false
+          }
+        ]
+      },
+      {
+        "topic": "travel_and_tickets",
+        "position": 5,
+        "in_index": true,
+        "title": {
+          "fa": "سفر و بلیت",
+          "en": "Travel and tickets"
+        },
+        "subtitle": {
+          "fa": "پرواز، هتل، کنسرت، تئاتر",
+          "en": "Flights, hotels, concerts, theatre"
+        },
+        "note": null,
+        "image_key": "travel",
+        "default_tier": "green",
+        "is_external": true,
+        "options": [
+          {
+            "key": "this_week",
+            "position": 1,
+            "label": {
+              "fa": "همین هفته",
+              "en": "This week"
+            },
+            "is_short_notice": false
+          },
+          {
+            "key": "this_month",
+            "position": 2,
+            "label": {
+              "fa": "همین ماه",
+              "en": "This month"
+            },
+            "is_short_notice": false
+          },
+          {
+            "key": "no_hurry",
+            "position": 3,
+            "label": {
+              "fa": "عجله‌ای نیست",
+              "en": "No hurry"
+            },
+            "is_short_notice": false
+          }
+        ]
+      },
+      {
+        "topic": "humidor_locker",
+        "position": 6,
+        "in_index": true,
+        "title": {
+          "fa": "هیومیدور",
+          "en": "The humidor"
+        },
+        "subtitle": {
+          "fa": "سیگار برگ برای قفسهٔ شخصی شما",
+          "en": "Cigars for your own locker"
+        },
+        "note": null,
+        "image_key": "humidor",
+        "default_tier": "green",
+        "is_external": false,
+        "options": [
+          {
+            "key": "bring_to_my_table",
+            "position": 1,
+            "label": {
+              "fa": "سر میزم بیاورید",
+              "en": "Bring to my table"
+            },
+            "is_short_notice": false
+          },
+          {
+            "key": "keep_for_later",
+            "position": 2,
+            "label": {
+              "fa": "بماند برای بعد",
+              "en": "Keep for later"
+            },
+            "is_short_notice": false
+          }
+        ],
+        "prototype_title": {
+          "fa": "قفسهٔ هیومیدور شمارهٔ ۱۴",
+          "en": "Humidor locker Nº 14"
+        },
+        "prototype_subtitle": {
+          "fa": "نه سیگار برگ، برای شما",
+          "en": "Nine cigars, kept for you"
+        },
+        "title_template": {
+          "fa": "قفسهٔ هیومیدور شمارهٔ {locker_no}",
+          "en": "Humidor locker Nº {locker_no}"
+        },
+        "subtitle_template": {
+          "fa": "{count} سیگار برگ، برای شما",
+          "en": "{count} cigars, kept for you"
+        },
+        "locker_note": {
+          "fa": "در رطوبت ۷۰٪ و دمای ۱۸ درجه نگه داشته می‌شود. کلید نزد مسئول هیومیدور است.",
+          "en": "Kept at 70% humidity and 18°C. The keeper holds the key."
+        }
+      },
+      {
+        "topic": "japanese_garden",
+        "position": 7,
+        "in_index": false,
+        "title": {
+          "fa": "باغ ژاپنی",
+          "en": "The Japanese garden"
+        },
+        "subtitle": {
+          "fa": "پیشکشِ خانه، هرگز فروشی نیست",
+          "en": "Offered by the house, never sold"
+        },
+        "note": {
+          "fa": "باغ رزرو نمی‌شود. به کانسیرج بگویید ساعتی در آن را می‌خواهید؛ خانه هر وقت بتواند آن را پیشکش می‌کند.",
+          "en": "The garden is not booked. Tell the concierge you would like an hour there, and the house will offer it when it can."
+        },
+        "image_key": "garden",
+        "default_tier": "yellow",
+        "is_external": false,
+        "options": [
+          {
+            "key": "this_week",
+            "position": 1,
+            "label": {
+              "fa": "همین هفته",
+              "en": "This week"
+            },
+            "is_short_notice": false
+          },
+          {
+            "key": "this_month",
+            "position": 2,
+            "label": {
+              "fa": "همین ماه",
+              "en": "This month"
+            },
+            "is_short_notice": false
+          },
+          {
+            "key": "whenever_possible",
+            "position": 3,
+            "label": {
+              "fa": "هر وقت که بشود",
+              "en": "Whenever it can be"
+            },
+            "is_short_notice": false
+          }
+        ],
+        "tier_note": "Granting the garden needs the manager’s approval (operations app), so requests start yellow. Never priced, never sold."
+      },
+      {
+        "topic": "other",
+        "position": 8,
+        "in_index": false,
+        "title": {
+          "fa": "درخواست دیگر",
+          "en": "Something else"
+        },
+        "subtitle": {
+          "fa": "و بی‌آنکه دوباره فکرش را بکنید: پیک، خشک‌شویی و خیاط، معرفی پزشک، نگهداری از حیوان خانگی.",
+          "en": "Also, without a second thought: a courier, dry-cleaning and the tailor, a doctor’s introduction, care for a pet."
+        },
+        "note": null,
+        "image_key": null,
+        "default_tier": "green",
+        "is_external": true,
+        "options": [],
+        "tier_note": "Free text (courier, dry-cleaning, tailor, doctor introductions, pet care…). Staff re-classify the tier when the text calls for it."
+      }
+    ],
+    "statuses": [
+      {
+        "key": "received",
+        "label": {
+          "fa": "دریافت شد",
+          "en": "Received"
+        }
+      },
+      {
+        "key": "in_progress",
+        "label": {
+          "fa": "در حال انجام",
+          "en": "In progress"
+        }
+      },
+      {
+        "key": "done",
+        "label": {
+          "fa": "انجام شد",
+          "en": "Done"
+        }
+      }
+    ],
+    "night_reply": {
+      "fa": "پیام شما دریافت شد. همکاران ما از ساعت نُه صبح پیگیری می‌کنند و خبر می‌دهند.",
+      "en": "Your message has been received. Our team follows up from nine in the morning and will let you know."
+    },
+    "tiers": [
+      {
+        "key": "green",
+        "approval_role": null,
+        "label": {
+          "fa": "سبز — کانسیرج خودش تصمیم می‌گیرد",
+          "en": "Green — the concierge decides alone"
+        },
+        "covers_en": [
+          "restaurants",
+          "hotels",
+          "flowers and gifts under the cap",
+          "car and driver",
+          "tickets",
+          "courier",
+          "dry-cleaning",
+          "tailor",
+          "doctor introductions",
+          "pet care",
+          "travel",
+          "club tables and room 6",
+          "cigars for the member’s humidor"
+        ]
+      },
+      {
+        "key": "yellow",
+        "approval_role": "manager",
+        "label": {
+          "fa": "زرد — تأیید مدیر",
+          "en": "Yellow — manager approval"
+        },
+        "covers_en": [
+          "anything above concierge.green_cap_toman",
+          "less than two hours’ notice for an outside arrangement",
+          "granting the Japanese garden"
+        ]
+      },
+      {
+        "key": "red",
+        "approval_role": "owner",
+        "label": {
+          "fa": "قرمز — مالکان",
+          "en": "Red — the owners"
+        },
+        "covers_en": [
+          "legal matters",
+          "documents and permits",
+          "information about other members",
+          "press and cameras",
+          "health and safety",
+          "membership introductions"
+        ]
+      }
+    ],
+    "auto_tier_rule": "Initial tier = topic.default_tier; yellow if the topic is_external and the option is_short_notice or needed_by is less than concierge.short_notice_hours away, or estimated_amount_toman > concierge.green_cap_toman. Staff may raise or lower the tier at any time."
+  },
+  "events": [
+    {
+      "slug": "contemporary-art-preview",
+      "kind": "art",
+      "status": "published",
+      "title": {
+        "fa": "پیش‌نمایش هنر معاصر",
+        "en": "Contemporary art preview"
+      },
+      "zone_id": 9,
+      "place": {
+        "fa": "کریدور هنر",
+        "en": "The art corridor"
+      },
+      "starts_at": "19:00",
+      "description": {
+        "fa": "نخستین نگاه، در سکوتِ کریدور هنر؛ هنرمندان پس از آن در لانژ پذیرای اعضا هستند.",
+        "en": "A silent first look in the art corridor; the artists receive members afterwards in the lounge."
+      },
+      "pull_quote": null,
+      "kind_label": {
+        "fa": "هنر",
+        "en": "Art"
+      },
+      "image_key": "ev-art",
+      "image_aspect": "4/3",
+      "capacity": 30,
+      "capacity_is_placeholder": true,
+      "max_extra_guests": 2,
+      "members_only": false,
+      "offset_days": 3,
+      "sample_date": "2026-12-02",
+      "sample_seats_left": 12,
+      "rsvp_deadline_rule": "24 hours before the start (placeholder; set per event)"
+    },
+    {
+      "slug": "design-architecture-table",
+      "kind": "design",
+      "status": "published",
+      "title": {
+        "fa": "میز طراحی و معماری",
+        "en": "Design & architecture table"
+      },
+      "zone_id": 11,
+      "place": {
+        "fa": "سالن غذاخوری",
+        "en": "The dining room"
+      },
+      "starts_at": "20:00",
+      "description": {
+        "fa": "دوازده صندلی، یک میز بلند، سه معمار و یک پرسش.",
+        "en": "Twelve seats, one long table, three architects and a question."
+      },
+      "pull_quote": null,
+      "kind_label": {
+        "fa": "طراحی",
+        "en": "Design"
+      },
+      "image_key": "ev-dining",
+      "image_aspect": "3/4",
+      "capacity": 12,
+      "capacity_is_placeholder": false,
+      "max_extra_guests": 2,
+      "members_only": false,
+      "offset_days": 9,
+      "sample_date": "2026-12-08",
+      "sample_seats_left": 4,
+      "rsvp_deadline_rule": "24 hours before the start (placeholder; set per event)",
+      "capacity_note": "The text says twelve seats."
+    },
+    {
+      "slug": "evening-recital",
+      "kind": "music",
+      "status": "published",
+      "title": {
+        "fa": "شب رسیتال",
+        "en": "An evening recital"
+      },
+      "zone_id": 5,
+      "place": {
+        "fa": "لانژ",
+        "en": "The lounge"
+      },
+      "starts_at": "20:30",
+      "description": {
+        "fa": "یک تریوی زهی از استانبول، شوبرت و کومیتاس می‌نوازد. نشسته، آرام، فقط برای اعضا.",
+        "en": "A string trio from Istanbul plays Schubert and Komitas. Seated, quiet, members only."
+      },
+      "pull_quote": {
+        "fa": "شوبرت، کومیتاس، و اتاقی بسیار آرام.",
+        "en": "Schubert, Komitas, and a very quiet room."
+      },
+      "kind_label": {
+        "fa": "موسیقی",
+        "en": "Music"
+      },
+      "image_key": "ev-recital",
+      "image_aspect": "4/5",
+      "capacity": 40,
+      "capacity_is_placeholder": true,
+      "max_extra_guests": 0,
+      "members_only": true,
+      "offset_days": 16,
+      "sample_date": "2026-12-15",
+      "sample_seats_left": 20,
+      "rsvp_deadline_rule": "24 hours before the start (placeholder; set per event)",
+      "members_only_note": "The text says “members only”, so max_extra_guests is 0; the prototype stepper still allows 2 — owners to confirm."
+    },
+    {
+      "slug": "collectors-evening",
+      "kind": "collectors",
+      "status": "published",
+      "title": {
+        "fa": "شب مجموعه‌داران",
+        "en": "Collectors’ evening"
+      },
+      "zone_id": 5,
+      "place": {
+        "fa": "لانژ",
+        "en": "The lounge"
+      },
+      "starts_at": "19:30",
+      "description": {
+        "fa": "فروش خصوصی شش اثر، با معرفی کیوریتوری که آن‌ها را یافته است.",
+        "en": "A private sale of six works, introduced by the curator who found them."
+      },
+      "pull_quote": null,
+      "kind_label": {
+        "fa": "مجموعه‌داران",
+        "en": "Collectors"
+      },
+      "image_key": "ev-lounge",
+      "image_aspect": "4/5",
+      "capacity": 24,
+      "capacity_is_placeholder": true,
+      "max_extra_guests": 2,
+      "members_only": false,
+      "offset_days": 27,
+      "sample_date": "2026-12-26",
+      "sample_seats_left": 9,
+      "rsvp_deadline_rule": "24 hours before the start (placeholder; set per event)"
+    }
+  ],
+  "home": {
+    "issue_no": 214,
+    "seasons": [
+      {
+        "key": "winter",
+        "label": {
+          "fa": "زمستان",
+          "en": "winter"
+        }
+      },
+      {
+        "key": "spring",
+        "label": {
+          "fa": "بهار",
+          "en": "spring"
+        }
+      },
+      {
+        "key": "summer",
+        "label": {
+          "fa": "تابستان",
+          "en": "summer"
+        }
+      },
+      {
+        "key": "autumn",
+        "label": {
+          "fa": "پاییز",
+          "en": "autumn"
+        }
+      }
+    ],
+    "season_rule": "Persian months 1–3 spring, 4–6 summer, 7–9 autumn, 10–12 winter.",
+    "feature": {
+      "title": {
+        "fa": "میز سرآشپز",
+        "en": "The chef’s table"
+      },
+      "deck": {
+        "fa": "هشت مهمان، یک میز بلند، منوی فصل. از ساعت ۲۰:۳۰.",
+        "en": "Eight guests, one long table, a menu of the season. From 20:30."
+      },
+      "cta": {
+        "fa": "رزرو یک صندلی برای ساعت ۲۰:۳۰",
+        "en": "Reserve a seat at 20:30"
+      },
+      "caption": {
+        "fa": "— سالن غذاخوری، هشت و نیم شب.",
+        "en": "— The dining room, half past eight."
+      },
+      "zone_id": 11,
+      "slot_time": "20:30",
+      "seats": 8,
+      "image_key": "cover",
+      "starts_on_offset_days": 0,
+      "ends_on_offset_days": 0,
+      "is_published": true
+    },
+    "stories": [
+      {
+        "position": 1,
+        "kicker": {
+          "fa": "هنر",
+          "en": "Art"
+        },
+        "title": {
+          "fa": "هنرمند در تالار",
+          "en": "The artist in the room"
+        },
+        "dek": {
+          "fa": "پنج نقاش و یک مجموعهٔ زمستانی؛ نگاهی پیش از افتتاح.",
+          "en": "Five painters and one winter collection — a first look before the preview."
+        },
+        "image_key": "artist",
+        "is_published": true,
+        "link": "events"
+      },
+      {
+        "position": 2,
+        "kicker": {
+          "fa": "آشپزخانه",
+          "en": "Kitchen"
+        },
+        "title": {
+          "fa": "بِهِ سرآشپز",
+          "en": "The chef’s quince"
+        },
+        "dek": {
+          "fa": "چرا منوی این فصل با یک دانه بِهِ اصفهان آغاز می‌شود.",
+          "en": "Why this season’s menu begins with a single fruit from Isfahan."
+        },
+        "image_key": "quince",
+        "is_published": true,
+        "link": "feature"
+      },
+      {
+        "position": 3,
+        "kicker": {
+          "fa": "اعضا",
+          "en": "Members"
+        },
+        "title": {
+          "fa": "میزِ یک عضو",
+          "en": "A member’s table"
+        },
+        "dek": {
+          "fa": "یک عضو چطور پنجشنبه‌شب از هشت دوستش پذیرایی می‌کند.",
+          "en": "How one member hosts eight friends on a Thursday night."
+        },
+        "image_key": "members",
+        "is_published": true,
+        "link": "zone",
+        "link_zone_id": 5
+      }
+    ]
+  },
+  "house_rules": {
+    "intro": {
+      "fa": "چند قانون کوتاه برای هر عضو و هر مهمان، بی‌استثنا.",
+      "en": "A few short rules for every member and every guest, with no exceptions at the door."
+    },
+    "house_line": {
+      "fa": "خیابان مریم، تهران؛ از ۰۸:۰۰ تا ۰۲:۰۰",
+      "en": "Maryam St, Tehran · 08:00 – 02:00"
+    },
+    "rules": [
+      {
+        "key": "guests",
+        "position": 1,
+        "title": {
+          "fa": "مهمان",
+          "en": "Guests"
+        },
+        "body": {
+          "fa": "نام هر مهمان از پیش داده می‌شود. مهمان هرگز پرداخت نمی‌کند.",
+          "en": "Every guest is named before the night. A guest never pays."
+        }
+      },
+      {
+        "key": "bill",
+        "position": 2,
+        "title": {
+          "fa": "صورت‌حساب",
+          "en": "The bill"
+        },
+        "body": {
+          "fa": "هیچ حسابی سر میز بسته نمی‌شود. از شارژ شما کم می‌شود.",
+          "en": "Nothing is settled at the table. It comes off your charge."
+        }
+      },
+      {
+        "key": "photography",
+        "position": 3,
+        "title": {
+          "fa": "عکاسی",
+          "en": "Photography"
+        },
+        "body": {
+          "fa": "از اعضای دیگر، هیچ‌جای خانه عکس گرفته نمی‌شود.",
+          "en": "No photographs of other members, anywhere in the house."
+        }
+      },
+      {
+        "key": "privacy",
+        "position": 4,
+        "title": {
+          "fa": "حریم",
+          "en": "Privacy"
+        },
+        "body": {
+          "fa": "باشگاه عضویت هیچ‌کس را تأیید یا رد نمی‌کند.",
+          "en": "The club never confirms or denies who is a member."
+        }
+      },
+      {
+        "key": "age",
+        "position": 5,
+        "title": {
+          "fa": "سن",
+          "en": "Age"
+        },
+        "body": {
+          "fa": "هیچ‌کس زیر پانزده سال پذیرفته نمی‌شود، در هیچ ساعت و هیچ فضایی.",
+          "en": "No one under fifteen is admitted, at any hour, in any room."
+        }
+      },
+      {
+        "key": "smoking",
+        "position": 6,
+        "title": {
+          "fa": "دخانیات",
+          "en": "Smoking"
+        },
+        "body": {
+          "fa": "فقط در بالکن / تراس. سیگار برگ فقط در هیومیدور.",
+          "en": "On the terrace only. Cigars only in the humidor."
+        }
+      }
+    ]
+  },
+  "membership_request": {
+    "reference_format": "TV-######",
+    "steps": [
+      {
+        "step": 1,
+        "title": {
+          "fa": "کار شما چیست؟",
+          "en": "What do you do?"
+        },
+        "hint": {
+          "fa": "نزدیک‌ترین حوزه به کارتان را انتخاب کنید.",
+          "en": "Choose the field closest to your work."
+        }
+      },
+      {
+        "step": 2,
+        "title": {
+          "fa": "چه چیزی شما را به اینجا می‌کشد؟",
+          "en": "What draws you here?"
+        },
+        "hint": {
+          "fa": "هر چند مورد که می‌خواهید.",
+          "en": "Choose as many as you like."
+        }
+      },
+      {
+        "step": 3,
+        "title": {
+          "fa": "ما را چطور پیدا کردید؟",
+          "en": "How did you find us?"
+        },
+        "hint": {
+          "fa": "عضویت با معرفی است — اما نه فقط با معرفی.",
+          "en": "Membership is by introduction — but not only."
+        }
+      },
+      {
+        "step": 4,
+        "title": {
+          "fa": "آمادهٔ ارسال.",
+          "en": "Ready to send."
+        },
+        "hint": {
+          "fa": "یک بار بخوانید. کمیته هر درخواست را می‌خواند.",
+          "en": "Read it once. The committee reads every request."
+        }
+      }
+    ],
+    "fields": [
+      {
+        "key": "art",
+        "position": 1,
+        "label": {
+          "fa": "هنر",
+          "en": "Art"
+        }
+      },
+      {
+        "key": "technology",
+        "position": 2,
+        "label": {
+          "fa": "فناوری",
+          "en": "Technology"
+        }
+      },
+      {
+        "key": "media",
+        "position": 3,
+        "label": {
+          "fa": "رسانه",
+          "en": "Media"
+        }
+      },
+      {
+        "key": "investment",
+        "position": 4,
+        "label": {
+          "fa": "سرمایه‌گذاری",
+          "en": "Investment"
+        }
+      },
+      {
+        "key": "hospitality",
+        "position": 5,
+        "label": {
+          "fa": "مهمان‌نوازی",
+          "en": "Hospitality"
+        }
+      },
+      {
+        "key": "fashion_lifestyle",
+        "position": 6,
+        "label": {
+          "fa": "مد و سبک زندگی",
+          "en": "Fashion & lifestyle"
+        }
+      },
+      {
+        "key": "health_wellness",
+        "position": 7,
+        "label": {
+          "fa": "سلامت",
+          "en": "Health & wellness"
+        }
+      },
+      {
+        "key": "architecture_design",
+        "position": 8,
+        "label": {
+          "fa": "معماری و طراحی",
+          "en": "Architecture & design"
+        }
+      }
+    ],
+    "interests": [
+      {
+        "key": "dining",
+        "position": 1,
+        "label": {
+          "fa": "غذا",
+          "en": "Dining"
+        }
+      },
+      {
+        "key": "art",
+        "position": 2,
+        "label": {
+          "fa": "هنر",
+          "en": "Art"
+        }
+      },
+      {
+        "key": "wellness",
+        "position": 3,
+        "label": {
+          "fa": "سلامت",
+          "en": "Wellness"
+        }
+      },
+      {
+        "key": "events",
+        "position": 4,
+        "label": {
+          "fa": "رویدادها",
+          "en": "Events"
+        }
+      },
+      {
+        "key": "travel",
+        "position": 5,
+        "label": {
+          "fa": "سفر",
+          "en": "Travel"
+        }
+      },
+      {
+        "key": "business",
+        "position": 6,
+        "label": {
+          "fa": "کسب‌وکار",
+          "en": "Business"
+        }
+      },
+      {
+        "key": "music",
+        "position": 7,
+        "label": {
+          "fa": "موسیقی",
+          "en": "Music"
+        }
+      }
+    ],
+    "hows": [
+      {
+        "key": "member_introduction",
+        "position": 1,
+        "label": {
+          "fa": "عضوی مرا معرفی کرد",
+          "en": "A member introduced me"
+        }
+      },
+      {
+        "key": "event_guest",
+        "position": 2,
+        "label": {
+          "fa": "مهمان یکی از رویدادها بودم",
+          "en": "I was a guest at an event"
+        }
+      },
+      {
+        "key": "found_ourselves",
+        "position": 3,
+        "label": {
+          "fa": "خودم خانه را پیدا کردم",
+          "en": "I found the house myself"
+        }
+      }
+    ],
+    "contact_fields": [
+      {
+        "key": "full_name",
+        "required": true
+      },
+      {
+        "key": "mobile",
+        "required": true,
+        "format": "E.164"
+      },
+      {
+        "key": "email",
+        "required": true
+      },
+      {
+        "key": "date_of_birth",
+        "required": true,
+        "rule": "at least 15 years old"
+      },
+      {
+        "key": "city",
+        "required": true
+      },
+      {
+        "key": "linkedin_url",
+        "required": false
+      },
+      {
+        "key": "instagram_handle",
+        "required": false
+      },
+      {
+        "key": "referrer_name",
+        "required": false
+      }
+    ],
+    "consent": {
+      "fa": "با ارسال، قوانین خانه و سیاست حریم خصوصی را می‌پذیرید. کمیته با شما تماس می‌گیرد؛ چیزی برای پر کردن نیست.",
+      "en": "By sending, you accept the house rules and the privacy policy. The committee will call you; there is nothing to fill in."
+    },
+    "sent": {
+      "title": {
+        "fa": "درخواست شما مهر و موم شد.",
+        "en": "Your request is sealed."
+      },
+      "body": {
+        "fa": "کمیته هر درخواست را شخصاً می‌خواند. نتیجه هر چه باشد، تا ده روز دیگر با شما تماس می‌گیریم.",
+        "en": "The committee reads every request in person. We will call you within ten days, either way."
+      }
+    },
+    "statuses": [
+      {
+        "key": "received",
+        "label": {
+          "fa": "دریافت شد",
+          "en": "Received"
+        }
+      },
+      {
+        "key": "under_review",
+        "label": {
+          "fa": "در حال بررسی",
+          "en": "Under review"
+        }
+      },
+      {
+        "key": "accepted",
+        "label": {
+          "fa": "پذیرفته",
+          "en": "Accepted"
+        }
+      },
+      {
+        "key": "declined",
+        "label": {
+          "fa": "رد",
+          "en": "Declined"
+        }
+      },
+      {
+        "key": "needs_info",
+        "label": {
+          "fa": "نیاز به اطلاعات",
+          "en": "More information needed"
+        }
+      }
+    ],
+    "public_status_rule": "accepted and declined are shown as under_review until communicated_at is set (the answer is given by phone). No reason is ever shown."
+  },
+  "wallet": {
+    "unit": {
+      "fa": "تومان",
+      "en": "Toman"
+    },
+    "top_up_presets_toman": [
+      50000000,
+      100000000,
+      200000000,
+      500000000
+    ],
+    "methods": [
+      {
+        "key": "card",
+        "label": {
+          "fa": "کارت",
+          "en": "Card"
+        },
+        "confirmed_by": "Shaparak gateway verify"
+      },
+      {
+        "key": "bank_transfer",
+        "label": {
+          "fa": "حواله",
+          "en": "Bank transfer"
+        },
+        "confirmed_by": "finance staff"
+      },
+      {
+        "key": "desk",
+        "label": {
+          "fa": "در پذیرش",
+          "en": "At the desk"
+        },
+        "confirmed_by": "finance staff"
+      }
+    ],
+    "filters": [
+      {
+        "key": "all",
+        "label": {
+          "fa": "همه",
+          "en": "All"
+        }
+      },
+      {
+        "key": "out",
+        "label": {
+          "fa": "خرج",
+          "en": "Spending"
+        },
+        "kinds": [
+          "spend",
+          "refund"
+        ]
+      },
+      {
+        "key": "in",
+        "label": {
+          "fa": "شارژ",
+          "en": "Top-ups"
+        },
+        "kinds": [
+          "top_up",
+          "carry_over"
+        ]
+      }
+    ],
+    "ledger_kinds": [
+      {
+        "key": "joining_fee",
+        "label": {
+          "fa": "ورودیه",
+          "en": "Joining fee"
+        },
+        "balance_effect": 0,
+        "refundable": false
+      },
+      {
+        "key": "top_up",
+        "label": {
+          "fa": "شارژ",
+          "en": "Top-up"
+        },
+        "balance_effect": "+amount"
+      },
+      {
+        "key": "spend",
+        "label": {
+          "fa": "خرج",
+          "en": "Spend"
+        },
+        "balance_effect": "-amount",
+        "title_rule": "the zone’s app title"
+      },
+      {
+        "key": "carry_over",
+        "label": {
+          "fa": "منتقل‌شده از سال گذشته",
+          "en": "Carried from last year"
+        },
+        "balance_effect": 0
+      },
+      {
+        "key": "refund",
+        "label": {
+          "fa": "بازپرداخت",
+          "en": "Refund"
+        },
+        "balance_effect": "-amount"
+      }
+    ],
+    "private_notes": {
+      "near": {
+        "fa": "شارژ شما به کفِ خود نزدیک است. هر وقت مناسب بود شارژ کنید، یا هر بار جداگانه تسویه کنید. در شب‌های شما چیزی تغییر نمی‌کند.",
+        "en": "Your charge is close to its floor. Top up whenever it suits you, or settle each visit as it comes. Nothing about your evenings changes."
+      },
+      "below": {
+        "fa": "شارژ شما از کفِ خود پایین‌تر است. هر وقت مناسب بود شارژ کنید، یا هر بار جداگانه تسویه کنید. در شب‌های شما چیزی تغییر نمی‌کند.",
+        "en": "Your charge is below its floor. Top up whenever it suits you, or settle each visit as it comes. Nothing about your evenings changes."
+      }
+    }
+  },
+  "notifications": {
+    "categories": [
+      {
+        "key": "bookings",
+        "label": {
+          "fa": "رزروها",
+          "en": "Bookings"
+        },
+        "member_switch": true
+      },
+      {
+        "key": "events",
+        "label": {
+          "fa": "رویدادها",
+          "en": "Events"
+        },
+        "member_switch": true
+      },
+      {
+        "key": "concierge",
+        "label": {
+          "fa": "پاسخ کانسیرج",
+          "en": "Concierge replies"
+        },
+        "member_switch": true
+      },
+      {
+        "key": "account",
+        "label": {
+          "fa": "حساب و امنیت",
+          "en": "Account and security"
+        },
+        "member_switch": false,
+        "note": "Sign-in and reset codes: always SMS."
+      }
+    ],
+    "channels": [
+      {
+        "key": "sms",
+        "primary": true
+      },
+      {
+        "key": "push",
+        "primary": false,
+        "note": "Web Push relies on FCM on Android, unreliable in Iran; SMS backs it up."
+      }
+    ]
+  },
+  "staff_roles": [
+    {
+      "key": "reception",
+      "name": {
+        "fa": "پذیرش",
+        "en": "Reception"
+      },
+      "ops_roles": [
+        "host",
+        "bell"
+      ],
+      "can": [
+        "see tonight’s guest list and bookings calendar",
+        "create and cancel bookings on a member’s behalf (not zone 6)",
+        "look up a member",
+        "in-person recovery: update mobile/email after checking identity, send a set-password code",
+        "record a guest at the door"
+      ]
+    },
+    {
+      "key": "concierge",
+      "name": {
+        "fa": "کانسیرج",
+        "en": "Concierge"
+      },
+      "ops_roles": [
+        "conc"
+      ],
+      "can": [
+        "the concierge queue: assign, reply, set status, set tier",
+        "decide green requests",
+        "arrange room 6 (opaque booking) and record garden offers",
+        "bookings on behalf of members",
+        "read member profiles (audited)"
+      ]
+    },
+    {
+      "key": "finance",
+      "name": {
+        "fa": "مالی",
+        "en": "Finance"
+      },
+      "ops_roles": [
+        "fin"
+      ],
+      "can": [
+        "confirm transfer and desk top-ups",
+        "record top-ups, joining fees and spends",
+        "record refunds (approved by an owner)",
+        "reversals",
+        "run the year-end carry-over",
+        "resolve transaction reports"
+      ]
+    },
+    {
+      "key": "manager",
+      "name": {
+        "fa": "مدیر",
+        "en": "Manager"
+      },
+      "ops_roles": [
+        "gm",
+        "mem"
+      ],
+      "can": [
+        "everything reception and concierge can",
+        "approve yellow requests",
+        "decide membership requests",
+        "create and edit members, deactivate",
+        "events and content",
+        "potential-members list",
+        "read the audit log"
+      ]
+    },
+    {
+      "key": "owner",
+      "name": {
+        "fa": "مالک",
+        "en": "Owner"
+      },
+      "ops_roles": [
+        "owner"
+      ],
+      "can": [
+        "everything the manager can",
+        "approve red requests",
+        "approve refunds and expulsions",
+        "admit a member directly"
+      ]
+    },
+    {
+      "key": "admin",
+      "name": {
+        "fa": "مدیر فنی",
+        "en": "Technical admin"
+      },
+      "ops_roles": [
+        "it"
+      ],
+      "can": [
+        "staff accounts and roles",
+        "settings",
+        "read the audit log"
+      ],
+      "cannot": [
+        "read member files, concierge requests or the ledger"
+      ]
+    }
+  ],
+  "demo_fixtures": {
+    "warning": "Fictional data from the prototype. Local and staging only — never load into production.",
+    "as_of": "2026-11-29",
+    "member": {
+      "member_no": 1,
+      "given_name": {
+        "fa": "آرش",
+        "en": "Arash"
+      },
+      "family_name": {
+        "fa": "فراهانی",
+        "en": "Farahani"
+      },
+      "tier": "founding",
+      "status": "active",
+      "member_since": "2025-10-05",
+      "language": "fa",
+      "mobile": "+989120000001",
+      "email": "arash@example.com",
+      "charge_floor_toman": 100000000,
+      "password": null,
+      "note": "No password: sign in with a one-time code first (prototype: “First time?”)."
+    },
+    "guests": [
+      {
+        "full_name": {
+          "fa": "شیرین احمدی",
+          "en": "Shirin Ahmadi"
+        },
+        "is_regular": true
+      },
+      {
+        "full_name": {
+          "fa": "کاوه تهرانی",
+          "en": "Kaveh Tehrani"
+        },
+        "is_regular": true
+      },
+      {
+        "full_name": {
+          "fa": "لیلا کریمی",
+          "en": "Leila Karimi"
+        },
+        "is_regular": false
+      },
+      {
+        "full_name": {
+          "fa": "داریوش نیک‌پور",
+          "en": "Dariush Nikpour"
+        },
+        "is_regular": false
+      },
+      {
+        "full_name": {
+          "fa": "مینا صادقی",
+          "en": "Mina Sadeghi"
+        },
+        "is_regular": false
+      }
+    ],
+    "ledger_order": "chronological — load in this order (the no-debt trigger rejects a spend before the top-up that covers it)",
+    "ledger": [
+      {
+        "kind": "joining_fee",
+        "amount": 250000000,
+        "effective_on": "2025-10-05",
+        "method": "bank_transfer"
+      },
+      {
+        "kind": "top_up",
+        "amount": 300000000,
+        "effective_on": "2025-10-25",
+        "method": "bank_transfer"
+      },
+      {
+        "kind": "spend",
+        "amount": 120000000,
+        "effective_on": "2025-11-14",
+        "zone_id": 5,
+        "guest_count": 2
+      },
+      {
+        "kind": "spend",
+        "amount": 140000000,
+        "effective_on": "2026-02-02",
+        "zone_id": 11,
+        "guest_count": 3
+      },
+      {
+        "kind": "carry_over",
+        "amount": 40000000,
+        "effective_on": "2026-03-21",
+        "club_year": 1405
+      },
+      {
+        "kind": "top_up",
+        "amount": 400000000,
+        "effective_on": "2026-05-28",
+        "method": "card"
+      },
+      {
+        "kind": "spend",
+        "amount": 80000000,
+        "effective_on": "2026-06-22",
+        "zone_id": 12,
+        "guest_count": 4
+      },
+      {
+        "kind": "spend",
+        "amount": 135000000,
+        "effective_on": "2026-07-02",
+        "zone_id": 11,
+        "guest_count": 7
+      },
+      {
+        "kind": "top_up",
+        "amount": 500000000,
+        "effective_on": "2026-08-01",
+        "method": "card"
+      },
+      {
+        "kind": "spend",
+        "amount": 95000000,
+        "effective_on": "2026-08-11",
+        "zone_id": 10,
+        "guest_count": 1
+      },
+      {
+        "kind": "spend",
+        "amount": 140000000,
+        "effective_on": "2026-08-26",
+        "zone_id": 11,
+        "guest_count": 4
+      },
+      {
+        "kind": "spend",
+        "amount": 70000000,
+        "effective_on": "2026-09-10",
+        "zone_id": 8,
+        "guest_count": 3
+      },
+      {
+        "kind": "spend",
+        "amount": 95000000,
+        "effective_on": "2026-09-20",
+        "zone_id": 5,
+        "guest_count": 2
+      },
+      {
+        "kind": "top_up",
+        "amount": 300000000,
+        "effective_on": "2026-10-20",
+        "method": "card"
+      },
+      {
+        "kind": "spend",
+        "amount": 110000000,
+        "effective_on": "2026-10-27",
+        "zone_id": 11,
+        "guest_count": 6
+      },
+      {
+        "kind": "spend",
+        "amount": 70000000,
+        "effective_on": "2026-11-04",
+        "zone_id": 12,
+        "guest_count": 1
+      },
+      {
+        "kind": "spend",
+        "amount": 50000000,
+        "effective_on": "2026-11-09",
+        "zone_id": 8,
+        "guest_count": 2
+      },
+      {
+        "kind": "spend",
+        "amount": 120000000,
+        "effective_on": "2026-11-17",
+        "zone_id": 10,
+        "guest_count": 2
+      },
+      {
+        "kind": "spend",
+        "amount": 90000000,
+        "effective_on": "2026-11-23",
+        "zone_id": 11,
+        "guest_count": 4
+      },
+      {
+        "kind": "spend",
+        "amount": 60000000,
+        "effective_on": "2026-11-27",
+        "zone_id": 5,
+        "guest_count": 3
+      }
+    ],
+    "expected_wallet": {
+      "balance": 125000000,
+      "floor": 100000000,
+      "carried_from_last_year": 40000000,
+      "top_ups_this_year": 1200000000,
+      "spent_this_year": 1115000000,
+      "joining_fee_paid": 250000000,
+      "near_floor": true,
+      "below_floor": false
+    },
+    "bookings": [
+      {
+        "zone_id": 12,
+        "booking_date": "2026-12-01",
+        "slot_time": "20:30",
+        "party_size": 2,
+        "status": "held",
+        "channel": "app"
+      }
+    ],
+    "event_rsvps": [
+      {
+        "event_slug": "evening-recital",
+        "status": "going",
+        "extra_guests": 0
+      }
+    ],
+    "concierge_requests": [
+      {
+        "topic": "car_and_driver",
+        "body": {
+          "fa": "یک ماشین برای دو نفر بعد از شام پنجشنبه، به نیاوران.",
+          "en": "A car for two after dinner on Thursday, to Niavaran."
+        },
+        "status": "done",
+        "tier": "green",
+        "reply": {
+          "fa": "یک سدان مشکی ساعت ۲۳:۳۰ جلوی در منتظر است. نام راننده بهرام است.",
+          "en": "A black sedan will wait at the door at 23:30. The driver’s name is Bahram."
+        }
+      },
+      {
+        "topic": "flowers_and_gifts",
+        "body": {
+          "fa": "گل صدتومانی سفید برای تولد، شنبه صبح.",
+          "en": "White peonies for a birthday, delivered Saturday morning."
+        },
+        "status": "in_progress",
+        "tier": "green",
+        "reply": null
+      }
+    ],
+    "humidor": {
+      "locker_no": 14,
+      "humidity_pct": 70,
+      "temperature_c": 18,
+      "items": [
+        {
+          "name": {
+            "fa": "کوهیبا بهیکه ۵۴",
+            "en": "Cohiba Behike 54"
+          },
+          "quantity": 3
+        },
+        {
+          "name": {
+            "fa": "مونته‌کریستو شمارهٔ ۲",
+            "en": "Montecristo Nº 2"
+          },
+          "quantity": 4
+        },
+        {
+          "name": {
+            "fa": "پادرون ۱۹۶۴ آنیورسری",
+            "en": "Padrón 1964 Anniversary"
+          },
+          "quantity": 2
+        }
+      ]
+    },
+    "notification_prefs": {
+      "bookings": true,
+      "events": true,
+      "concierge": true,
+      "channel_sms": true,
+      "channel_push": true
+    }
+  }
+}
