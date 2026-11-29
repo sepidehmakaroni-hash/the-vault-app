@@ -14,7 +14,11 @@ cred1: 'A private members’ club', the: 'The', vault: 'Vault', sub: 'Where valu
 enterM: 'Members — enter', request: 'Request membership', skip: 'Tap to skip', scene: 'Maryam St, Tehran', hours: '08:00 – 02:00',
 coords: '<bdi dir="ltr">35°41′ N</bdi>&nbsp;&nbsp;<bdi dir="ltr">51°25′ E</bdi>',
 // login
-loginEy: 'Members', loginTitle: 'The door is expecting you.', loginBody: 'This device is known to the house.', loginWho: 'Arash Farahani · Nº 001', enter: 'Enter', notYou: 'Not a member yet? Request membership',
+loginEy: 'Member login', loginTitle: 'The door is expecting you.', loginBody: 'Sign in with the mobile number the house has on file.', notYou: 'Not a member yet? Request membership',
+modeCode: 'One-time code', modePass: 'Password', mobile: 'Mobile number', country: 'Country code', password: 'Password', show: 'Show', hideP: 'Hide', sendCode: 'Send the code', signIn: 'Sign in', forgot: 'Forgot your password?',
+badPhone: 'Enter the full mobile number.', badPass: 'Enter your password.', countries: ['Iran', 'UAE', 'Türkiye', 'UK', 'Germany', 'USA / Canada'],
+codeEy: 'Verification', codeTitle: 'Enter the code.', codeBody: 'A four-digit code was sent to %1.', editNum: 'Change the number', codeLab: 'Four-digit code', digitN: 'Digit %1 of 4', open: 'Enter', resend: 'Send the code again', resendIn: 'Send again in %1', codeSent: 'A new code is on its way.', badCode: 'Enter all four digits.', demo: 'Demonstration: any four digits open the door.',
+newEy: 'New password', newTitle: 'Choose a new password.', newBody: 'At least six characters. The house never asks for it by phone.', newPass: 'New password', newPass2: 'Repeat the password', saveIn: 'Save and enter', badNew: 'Use at least six characters.', badMatch: 'The two passwords differ.', passSaved: 'Your new password is saved.',
 loginCap: '— Maryam Street, a little after nine.', presents: 'The Vault presents', starring: 'Arash Farahani',
 // apply
 applyEy: 'Request membership', reel: 'Reel %1 of %2', next: 'Continue', send: 'Send my request', change: 'Change', sendNote: 'By sending, you accept the house rules and the privacy policy. The committee will call you; there is nothing to fill in.',
@@ -35,7 +39,9 @@ dock: ['Home', 'Reserve', 'Events', 'Concierge', 'Wallet'],
 resEy: 'Reserve', resTitle: 'Five rooms. One evening.', resBody: 'Choose a room, then a day and a time. Room 6 is arranged by the concierge; the Japanese garden is never booked — it is offered by the house.', chapter: 'Nº %1', reserveRoom: 'Reserve this room', garden: ['The Japanese garden', 'The rarest room in the house. It is never booked and never sold; the house offers it, now and then.', 'Ask the concierge', 'Ext. The garden — dusk'],
 yourBookings: 'Your bookings', cancel: 'Cancel', cancelQ: 'Cancel this booking?', cancelYes: 'Yes, cancel it', keep: 'Keep it', cancelled: 'The booking is cancelled.',
 rooms: [['The lounge', 'The heart of the club. Hold a table for the evening.', 'lounge', 'Int. The lounge — evening', 'Hold a table'], ['The dining room', 'One room, one service. Lunch, and dinner at the chef’s table.', 'dining', 'Int. Dining room — evening'], ['The sushi counter', 'Eight seats in front of the itamae.', 'sushi', 'Int. Sushi counter — late'], ['Bar & humidor', 'Cigars are kept and smoked here, and nowhere else.', 'humidor-room', 'Int. Bar & humidor — after dinner'], ['The terrace', 'Open air above the city. Dinner served.', 'terrace', 'Ext. Terrace — night']],
-day: 'Day', time: 'Time', party: 'Guests, with you', full: 'full', hold: 'Hold the table', pickTime: 'Choose a time to hold the table.', confirmT: 'Your table', confirm: 'Confirm', heldT: 'Your table is held.', heldB: 'It is kept under your name. Nothing more is needed at the door — Reza, the host, will be waiting.', heldToast: 'Your table is held.', done: 'Done', room: 'Room', date: 'Date', guests: 'Guests', people: '%1 people', person: 'Just you', today: 'Today', tomorrow: 'Tomorrow', less: 'One fewer', more: 'One more', at: '%1 at %2',
+day: 'Day', calOpen: 'Calendar', calT: 'Choose a day', sysJ: 'Persian', sysG: 'Gregorian', calSys: 'Calendar', calMonth: 'Month', calYear: 'Year', prevM: 'Previous month', nextM: 'Next month', calPick: 'Choose this day', calRange: 'Tables can be held up to six months ahead.',
+jMonths: ['Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar', 'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'], gMonths: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], wk: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+time: 'Time', party: 'Guests, with you', full: 'full', hold: 'Hold the table', pickTime: 'Choose a time to hold the table.', confirmT: 'Your table', confirm: 'Confirm', heldT: 'Your table is held.', heldB: 'It is kept under your name. Nothing more is needed at the door — Reza, the host, will be waiting.', heldToast: 'Your table is held.', done: 'Done', room: 'Room', date: 'Date', guests: 'Guests', people: '%1 people', person: 'Just you', today: 'Today', tomorrow: 'Tomorrow', less: 'One fewer', more: 'One more', at: '%1 at %2',
 // events
 evEy: 'The calendar', evTitle: 'This season, in four evenings.', seats: '%1 seats left', seatsK: 'Seats left', attend: 'Hold my seat', going: 'You are going', details: 'Details', bring: 'Guests you bring', rsvpOn: 'Your seat is held.', rsvpOff: 'Your seat is released.', release: 'Release my seat', addCal: 'Add to calendar', calAdded: 'Added to your calendar.', place: 'Place', evNo: 'Nº %1',
 kinds: ['Art', 'Design', 'Music', 'Collectors'],
@@ -68,7 +74,11 @@ lang: 'EN', langName: 'English', back: 'بازگشت', close: 'بستن', unit: 
 cred1: 'باشگاه خصوصی اعضا', the: 'THE VAULT', vault: 'د والت', sub: 'جایی که ارزش نگه‌داشته می‌شود.',
 enterM: 'ورود اعضا', request: 'درخواست عضویت', skip: 'برای رد شدن بزنید', scene: 'خیابان مریم، تهران', hours: '۰۸:۰۰ تا ۰۲:۰۰',
 coords: '<bdi dir="ltr">۳۵°۴۱′</bdi> شمالی،&nbsp;<bdi dir="ltr">۵۱°۲۵′</bdi> شرقی',
-loginEy: 'اعضا', loginTitle: 'درِ خانه منتظر شماست.', loginBody: 'این دستگاه برای خانه آشناست.', loginWho: 'آرش فراهانی · عضو شمارهٔ ۱', enter: 'ورود', notYou: 'هنوز عضو نیستید؟ درخواست عضویت',
+loginEy: 'ورود اعضا', loginTitle: 'درِ خانه منتظر شماست.', loginBody: 'با شمارهٔ موبایلی که در باشگاه ثبت شده وارد شوید.', notYou: 'هنوز عضو نیستید؟ درخواست عضویت',
+modeCode: 'کد یک‌بارمصرف', modePass: 'رمز عبور', mobile: 'شمارهٔ موبایل', country: 'کد کشور', password: 'رمز عبور', show: 'نمایش', hideP: 'پنهان', sendCode: 'ارسال کد', signIn: 'ورود', forgot: 'رمز را فراموش کرده‌اید؟',
+badPhone: 'شمارهٔ موبایل را کامل وارد کنید.', badPass: 'رمز عبور را وارد کنید.', countries: ['ایران', 'امارات', 'ترکیه', 'بریتانیا', 'آلمان', 'آمریکا / کانادا'],
+codeEy: 'کد تأیید', codeTitle: 'کد را وارد کنید.', codeBody: 'کدی چهاررقمی به %1 فرستادیم.', editNum: 'ویرایش شماره', codeLab: 'کد چهاررقمی', digitN: 'رقم %1 از ۴', open: 'ورود', resend: 'ارسال دوبارهٔ کد', resendIn: 'ارسال دوباره تا %1', codeSent: 'کد تازه فرستاده شد.', badCode: 'هر چهار رقم را وارد کنید.', demo: 'نسخهٔ نمایشی: هر چهار رقمی در را باز می‌کند.',
+newEy: 'رمز تازه', newTitle: 'رمز تازه‌ای بگذارید.', newBody: 'دست‌کم شش نویسه. باشگاه هرگز رمز را تلفنی نمی‌پرسد.', newPass: 'رمز تازه', newPass2: 'تکرار رمز', saveIn: 'ذخیره و ورود', badNew: 'دست‌کم شش نویسه بنویسید.', badMatch: 'دو رمز یکی نیستند.', passSaved: 'رمز تازه ذخیره شد.',
 loginCap: '— خیابان مریم، کمی بعد از نه شب.', presents: 'د والت تقدیم می‌کند', starring: 'آرش فراهانی',
 applyEy: 'درخواست عضویت', reel: 'حلقهٔ %1 از %2', next: 'ادامه', send: 'ارسال درخواست', change: 'تغییر', sendNote: 'با ارسال، قوانین خانه و سیاست حریم خصوصی را می‌پذیرید. کمیته با شما تماس می‌گیرد؛ چیزی برای پر کردن نیست.',
 steps: [['کار شما چیست؟', 'نزدیک‌ترین حوزه به کارتان را انتخاب کنید.'], ['چه چیزی شما را به اینجا می‌کشد؟', 'هر چند مورد که می‌خواهید.'], ['ما را چطور پیدا کردید؟', 'عضویت با معرفی است — اما نه فقط با معرفی.'], ['آمادهٔ ارسال.', 'یک بار بخوانید. کمیته هر درخواست را می‌خواند.']],
@@ -86,7 +96,9 @@ dock: ['خانه', 'رزرو', 'رویدادها', 'کانسیرج', 'کیف پ�
 resEy: 'رزرو', resTitle: 'پنج فضا. یک شب.', resBody: 'یک فضا را انتخاب کنید، بعد روز و ساعت. اتاق ۶ را کانسیرج هماهنگ می‌کند؛ باغ ژاپنی رزرو نمی‌شود، خانه آن را پیشکش می‌کند.', chapter: 'شمارهٔ %1', reserveRoom: 'رزرو این فضا', garden: ['باغ ژاپنی', 'کمیاب‌ترین فضای خانه. نه رزرو می‌شود و نه فروخته؛ خانه گاه‌به‌گاه آن را پیشکش می‌کند.', 'پرسیدن از کانسیرج', 'خارجی. باغ — غروب'],
 yourBookings: 'رزروهای شما', cancel: 'لغو', cancelQ: 'این رزرو لغو شود؟', cancelYes: 'بله، لغو شود', keep: 'نگه دارید', cancelled: 'رزرو لغو شد.',
 rooms: [['لانژ', 'قلب باشگاه. میزی برای شب نگه دارید.', 'lounge', 'داخلی. لانژ — شب', 'نگه داشتن میز'], ['سالن غذاخوری', 'یک سالن، یک سرویس. ناهار، و شام سر میز سرآشپز.', 'dining', 'داخلی. سالن غذاخوری — غروب'], ['کانتر سوشی', 'هشت صندلی روبه‌روی ایتامه.', 'sushi', 'داخلی. کانتر سوشی — دیروقت'], ['بار و هیومیدور', 'سیگار برگ فقط اینجا نگه داشته و کشیده می‌شود.', 'humidor-room', 'داخلی. بار و هیومیدور — بعد از شام'], ['بالکن / تراس', 'فضای باز بالای شهر، با شام.', 'terrace', 'خارجی. بالکن / تراس — شب']],
-day: 'روز', time: 'ساعت', party: 'مهمان‌ها، با خودتان', full: 'پر', hold: 'نگه داشتن میز', pickTime: 'برای نگه داشتن میز یک ساعت انتخاب کنید.', confirmT: 'میز شما', confirm: 'تأیید', heldT: 'میز شما نگه داشته شد.', heldB: 'به نام شما نگه داشته می‌شود. در ورودی چیز دیگری لازم نیست — رضا، میزبان، منتظرتان است.', heldToast: 'میز شما نگه داشته شد.', done: 'تمام', room: 'فضا', date: 'تاریخ', guests: 'مهمان‌ها', people: '%1 نفر', person: 'فقط خودتان', today: 'امروز', tomorrow: 'فردا', less: 'یک نفر کمتر', more: 'یک نفر بیشتر', at: '%1، ساعت %2',
+day: 'روز', calOpen: 'تقویم', calT: 'انتخاب روز', sysJ: 'شمسی', sysG: 'میلادی', calSys: 'تقویم', calMonth: 'ماه', calYear: 'سال', prevM: 'ماه قبل', nextM: 'ماه بعد', calPick: 'انتخاب این روز', calRange: 'رزرو تا شش ماه آینده باز است.',
+jMonths: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'], gMonths: ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'], wk: ['ی', 'د', 'س', 'چ', 'پ', 'ج', 'ش'],
+time: 'ساعت', party: 'مهمان‌ها، با خودتان', full: 'پر', hold: 'نگه داشتن میز', pickTime: 'برای نگه داشتن میز یک ساعت انتخاب کنید.', confirmT: 'میز شما', confirm: 'تأیید', heldT: 'میز شما نگه داشته شد.', heldB: 'به نام شما نگه داشته می‌شود. در ورودی چیز دیگری لازم نیست — رضا، میزبان، منتظرتان است.', heldToast: 'میز شما نگه داشته شد.', done: 'تمام', room: 'فضا', date: 'تاریخ', guests: 'مهمان‌ها', people: '%1 نفر', person: 'فقط خودتان', today: 'امروز', tomorrow: 'فردا', less: 'یک نفر کمتر', more: 'یک نفر بیشتر', at: '%1، ساعت %2',
 evEy: 'تقویم', evTitle: 'این فصل، در چهار شب.', seats: '%1 جای خالی', seatsK: 'جای خالی', attend: 'جایم را نگه دارید', going: 'شما می‌آیید', details: 'جزئیات', bring: 'مهمان همراه', rsvpOn: 'جای شما نگه داشته شد.', rsvpOff: 'جای شما آزاد شد.', release: 'آزاد کردن جایم', addCal: 'افزودن به تقویم', calAdded: 'به تقویم شما اضافه شد.', place: 'مکان', evNo: 'شمارهٔ %1',
 kinds: ['هنر', 'طراحی', 'موسیقی', 'مجموعه‌داران'],
 events: [['پیش‌نمایش هنر معاصر', 'کریدور هنر', '19:00', 'نخستین نگاه، در سکوتِ کریدور هنر؛ هنرمندان پس از آن در لانژ پذیرای اعضا هستند.'], ['میز طراحی و معماری', 'سالن غذاخوری', '20:00', 'دوازده صندلی، یک میز بلند، سه معمار و یک پرسش.'], ['شب رسیتال', 'لانژ', '20:30', 'یک تریوی زهی از استانبول، شوبرت و کومیتاس می‌نوازد. نشسته، آرام، فقط برای اعضا.', 'شوبرت، کومیتاس، و اتاقی بسیار آرام.'], ['شب مجموعه‌داران', 'لانژ', '19:30', 'فروش خصوصی شش اثر، با معرفی کیوریتوری که آن‌ها را یافته است.']],
@@ -214,8 +226,10 @@ function money(x, o) {
   return '<span class="' + cls + '"><span class="num">' + num + '</span>' + u + '</span>';
 }
 function party(k) { return k > 1 ? fill(L().people, digits(k)) : L().person; }
+var yearOf = function (d) { return new Intl.DateTimeFormat(loc(), { year: 'numeric' }).format(d); };
+function dmy(d, o) { if (yearOf(d) !== yearOf(new Date())) o.year = 'numeric'; return dfmt(d, o).replace(/^([^\d,]+), /, '$1 '); }   // en-GB adds a comma after the weekday once a year is present
 function whenLine(day, ti) {
-  var d = dayOf(day), date = day < 2 ? dayName(day) + (fa() ? '، ' : ', ') + dfmt(d, { day: 'numeric', month: 'long' }) : dfmt(d, { weekday: 'long', day: 'numeric', month: 'long' });
+  var d = dayOf(day), date = day < 2 ? dayName(day) + (fa() ? '، ' : ', ') + dfmt(d, { day: 'numeric', month: 'long' }) : dmy(d, { weekday: 'long', day: 'numeric', month: 'long' });
   return fill(L().at, date, digits(TIMES[ti]));
 }
 /* the concierge line is open around the clock; between 02:00 and 09:00 the night reply answers */
@@ -272,7 +286,8 @@ function render(dir, o) {
   o = o || {};
   var path = curPath(), r = resolve(path);
   if (r.key.indexOf('m') === 0 && !S.authed) { history.replaceState({ i: depth }, '', '#/login'); r = { key: 'login' }; path = 'login'; }
-  if (r.key === 'login' && S.authed) { history.replaceState({ i: depth }, '', '#/m'); r = { key: 'm' }; path = 'm'; }
+  if (r.key.indexOf('login') === 0 && S.authed) { history.replaceState({ i: depth }, '', '#/m'); r = { key: 'm' }; path = 'm'; }
+  if ((r.key === 'login/code' && !lg().sentAt) || (r.key === 'login/new' && !lg().ok)) { history.replaceState({ i: depth }, '', '#/login'); r = { key: 'login' }; path = 'login'; }
   if (r.key === 'sent' && !S.sent) { r = { key: 'apply', step: 1 }; path = 'apply/1'; history.replaceState({ i: depth }, '', '#/apply/1'); }
   if (r.key === 'm/wallet' && route.key !== 'm/wallet' && dir !== 'same') { S.hide = true; save(); }
   if (dir !== 'same') clearToast();
@@ -359,16 +374,123 @@ R('', { bare: true, cls: 'title-page', html: function () {
 } });
 
 /* ================= pages: login ================= */
-R('login', { back: true, cls: 'login-page', html: function () {
+/* Members sign in with the mobile number the house holds: a one-time code by SMS, or a password.
+   A forgotten password is reset through the same code. In this prototype any four digits open the door. */
+var CC = ['+98', '+971', '+90', '+44', '+49', '+1'];
+var latin = function (s) { return String(s || '').replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); };
+function lg() { if (!S.lg) S.lg = { mode: 'code', cc: '+98', ph: '', reset: false, sentAt: 0, ok: false }; return S.lg; }
+// the national number, or null: Iranian numbers are 9xxxxxxxxx once the leading 0 or 98 is dropped
+function normPhone(v, cc) {
+  v = latin(v).replace(/\D/g, '');
+  if (cc === '+98') { v = v.replace(/^0098/, '').replace(/^98(?=9\d{9}$)/, '').replace(/^0/, ''); return /^9\d{9}$/.test(v) ? v : null; }
+  v = v.replace(/^0+/, ''); return v.length >= 6 && v.length <= 13 ? v : null;
+}
+function phoneShow() { var g = lg(), v = normPhone(g.ph, g.cc) || ''; return g.cc + ' ' + (g.cc === '+98' ? v.slice(0, 3) + ' ' + v.slice(3, 6) + ' ' + v.slice(6) : v.replace(/(\d{3})(?=\d)/g, '$1 ')); }
+function fieldErr(id, msg) {
+  var e = $('#' + id + 'Err'), i = $('#' + id); if (e) e.textContent = msg ? sep(msg) : '';
+  if (i) { i.setAttribute('aria-invalid', String(!!msg)); if (msg) i.focus(); }
+}
+function phoneField(ac) {
+  var l = L(), g = lg();
+  return '<div class="field"><label class="lab" for="lgPh">' + l.mobile + '</label><div class="ph" dir="ltr">' +
+    '<select id="lgCc" data-in="cc" aria-label="' + esc(l.country) + '">' + CC.map(function (c, i) { return '<option value="' + c + '"' + (g.cc === c ? ' selected' : '') + '>' + c + '  ' + l.countries[i] + '</option>'; }).join('') + '</select>' +
+    '<input id="lgPh" data-in="ph" type="tel" inputmode="tel" autocomplete="' + ac + '" placeholder="912 345 6789" maxlength="20" value="' + esc(g.ph) + '" aria-describedby="lgPhErr"></div>' +
+    '<p class="err" id="lgPhErr" role="alert"></p></div>';
+}
+function passField(id, label, ac) {
   var l = L();
-  return '<section class="still">' +
-    '<div class="kb slow" aria-hidden="true">' + img('open-door') + '</div><div class="veil" aria-hidden="true"></div>' +
-    '<div class="still-copy"><p class="kicker">' + l.loginEy + '</p><h1 class="display">' + l.loginTitle + '</h1><p class="lede">' + l.loginBody + '</p>' +
-    '<p class="who">' + l.loginWho + '</p>' +
-    '<button type="button" class="btn solid" data-act="enter">' + l.enter + '</button>' +
+  return '<div class="field"><label class="lab" for="' + id + '">' + label + '</label><div class="pw">' +
+    '<input id="' + id + '" data-in="pw" type="password" autocomplete="' + ac + '" aria-describedby="' + id + 'Err">' +
+    '<button type="button" class="tl small" data-act="pwShow" data-v="' + id + '" aria-controls="' + id + '" aria-pressed="false">' + l.show + '</button></div>' +
+    '<p class="err" id="' + id + 'Err" role="alert"></p></div>';
+}
+function still(photo, inner) {
+  return '<section class="still"><div class="kb slow" aria-hidden="true">' + img(photo) + '</div><div class="veil" aria-hidden="true"></div>' +
+    '<div class="still-copy">' + inner + '</div></section>';
+}
+R('login', { back: true, cls: 'login-page', html: function () {
+  var l = L(), g = lg(), code = g.mode !== 'pass';
+  return still('open-door', '<p class="kicker">' + l.loginEy + '</p><h1 class="display">' + l.loginTitle + '</h1><p class="lede">' + l.loginBody + '</p>' +
+    '<div class="seg lg-mode" role="radiogroup" aria-label="' + esc(l.loginEy) + '">' + [['code', l.modeCode], ['pass', l.modePass]].map(function (m) { var on = (m[0] === 'code') === code; return '<button type="button" role="radio" data-act="lgMode" data-v="' + m[0] + '" aria-checked="' + on + '"' + (on ? '' : ' tabindex="-1"') + '>' + m[1] + '</button>'; }).join('') + '</div>' +
+    '<form class="lg-form" data-form="' + (code ? 'lgSend' : 'lgPass') + '" novalidate>' + phoneField(code ? 'tel-national' : 'username') + (code ? '' : passField('lgPw', l.password, 'current-password')) +
+      '<button type="submit" class="btn solid">' + (code ? l.sendCode : l.signIn) + '</button>' +
+      (code ? '' : '<button type="button" class="tl small" data-act="lgForgot">' + l.forgot + '</button>') + '</form>' +
     '<button type="button" class="tl" data-go="apply/1">' + l.notYou + '</button>' +
-    '<p class="caption">' + l.loginCap + '</p></div></section>';
+    '<p class="caption">' + l.loginCap + '</p>');
 } });
+var otpT = null;
+function resendLabel() { var s = 30 - Math.floor((Date.now() - lg().sentAt) / 1000); return s > 0 ? fill(L().resendIn, digits('0:' + (s < 10 ? '0' : '') + s)) : L().resend; }
+R('login/code', { back: true, cls: 'login-page code-page', html: function () {
+  var l = L();
+  return still('seal', '<p class="kicker">' + l.codeEy + '</p><h1 class="display">' + l.codeTitle + '</h1>' +
+    '<p class="lede">' + fill(l.codeBody, '<bdi dir="ltr">' + digits(phoneShow()) + '</bdi>') + '</p>' +
+    '<button type="button" class="tl small edit" data-act="lgEdit">' + l.editNum + '</button>' +
+    '<form class="lg-form" data-form="lgCode" novalidate><p class="lab otp-lab" id="otpL">' + l.codeLab + '</p>' +
+      '<div class="otp" role="group" aria-labelledby="otpL" dir="ltr">' + [0, 1, 2, 3].map(function (i) { return '<input id="' + (i ? 'otp' + i : 'otp') + '" data-otp="' + i + '" type="text" inputmode="numeric" autocomplete="' + (i ? 'off' : 'one-time-code') + '" aria-label="' + esc(fill(l.digitN, digits(i + 1))) + '"' + (i ? '' : ' aria-describedby="otpErr"') + '>'; }).join('') + '</div>' +
+      '<p class="err" id="otpErr" role="alert"></p>' +
+      '<button type="submit" class="btn solid">' + l.open + '</button></form>' +
+    '<button type="button" class="tl small resend" data-act="lgResend" aria-live="polite">' + resendLabel() + '</button>' +
+    '<p class="caption">' + l.demo + '</p>');
+}, after: function (pg) {
+  clearInterval(otpT);
+  var b = $('.resend', pg), tick = function () { if (!document.contains(b)) { clearInterval(otpT); return; } var t = resendLabel(); b.textContent = t; b.setAttribute('aria-disabled', String(t !== L().resend)); };
+  tick(); otpT = setInterval(tick, 1000);
+} });
+R('login/new', { back: true, cls: 'login-page', html: function () {
+  var l = L();
+  return still('pen', '<p class="kicker">' + l.newEy + '</p><h1 class="display">' + l.newTitle + '</h1><p class="lede">' + l.newBody + '</p>' +
+    '<form class="lg-form" data-form="lgNew" novalidate>' + passField('lgN1', l.newPass, 'new-password') + passField('lgN2', l.newPass2, 'new-password') +
+    '<button type="submit" class="btn solid">' + l.saveIn + '</button></form>');
+} });
+// forms: Enter in any field sends, as the button does
+var FORMS = {
+  lgSend: function () { var g = lg(); if (!normPhone(g.ph, g.cc)) { fieldErr('lgPh', L().badPhone); return; } g.reset = false; g.ok = false; g.sentAt = Date.now(); save(); go('login/code'); },
+  lgPass: function () {
+    var g = lg(); if (!normPhone(g.ph, g.cc)) { fieldErr('lgPh', L().badPhone); return; }
+    if (!$('#lgPw').value) { fieldErr('lgPw', L().badPass); return; }
+    enterHouse();
+  },
+  lgCode: function () {
+    var code = $$('[data-otp]').map(function (i) { return latin(i.value).replace(/\D/g, ''); }).join('');
+    if (code.length < 4) { fieldErr('otp', L().badCode); var e = $$('[data-otp]').filter(function (i) { return !i.value; })[0]; if (e) e.focus(); return; }
+    var g = lg(); if (g.reset) { g.ok = true; save(); go('login/new', { replace: true }); return; }
+    enterHouse();
+  },
+  lgNew: function () {
+    var a = $('#lgN1').value, b = $('#lgN2').value;
+    if (a.length < 6) { fieldErr('lgN1', L().badNew); return; }
+    if (a !== b) { fieldErr('lgN2', L().badMatch); return; }
+    var g = lg(); g.reset = false; g.ok = false; save(); toast(L().passSaved); enterHouse();
+  }
+};
+app.addEventListener('submit', function (e) { e.preventDefault(); if (busy) return; var f = FORMS[e.target.getAttribute('data-form')]; if (f) f(); });
+app.addEventListener('input', function (e) {
+  var t = e.target, k = t.getAttribute('data-in');
+  if (k === 'ph') { lg().ph = t.value; save(); if (t.getAttribute('aria-invalid') === 'true') fieldErr('lgPh', ''); return; }
+  if (k === 'pw') { if (t.getAttribute('aria-invalid') === 'true') fieldErr(t.id, ''); return; }
+  if (!t.hasAttribute('data-otp')) return;
+  // one digit per box; a pasted or autofilled code spreads across the boxes
+  var boxes = $$('[data-otp]'), i = Number(t.getAttribute('data-otp')), ds = latin(t.value).replace(/\D/g, '');
+  if (!ds) { t.value = ''; return; }
+  for (var j = 0; j < ds.length && i + j < 4; j++) boxes[i + j].value = digits(ds[j]);
+  fieldErr('otp', '');
+  if (boxes.every(function (b) { return b.value; })) { boxes[3].focus(); var f = t.form; setTimeout(function () { if (document.contains(f)) { if (f.requestSubmit) f.requestSubmit(); else FORMS.lgCode(); } }, 220); }
+  else boxes[Math.min(3, i + ds.length)].focus();
+});
+app.addEventListener('change', function (e) {
+  var t = e.target, k = t.getAttribute('data-in');
+  if (k === 'cc') { lg().cc = t.value; save(); fieldErr('lgPh', ''); return; }
+  if (k !== 'calM' && k !== 'calY') return;
+  var cv = S.cv, ms = calMonths(cv.sys);
+  if (k === 'calM') cv.m = Number(t.value);
+  else { cv.y = Number(t.value); if (!ms.some(function (x) { return x[0] === cv.y && x[1] === cv.m; })) { var f = ms.filter(function (x) { return x[0] === cv.y; }); cv.m = (cv.y > ms[0][0] ? f[0] : f[f.length - 1])[1]; } }
+  save(); calSheet('[data-in="' + k + '"]');
+});
+app.addEventListener('keydown', function (e) {
+  var t = e.target; if (!t.hasAttribute || !t.hasAttribute('data-otp') || e.key !== 'Backspace' || t.value) return;
+  var p = $('[data-otp="' + (Number(t.getAttribute('data-otp')) - 1) + '"]'); if (p) { e.preventDefault(); p.value = ''; p.focus(); }
+});
+app.addEventListener('focusin', function (e) { var t = e.target; if (t.hasAttribute && t.hasAttribute('data-otp') && t.value) t.select(); });
 
 /* cinematic transition into the house: the letterbox closes, a credit, then it opens on the cover */
 var curtT = [];
@@ -457,20 +579,83 @@ R('m/reserve', { member: true, cls: 'chapters', html: function () {
 } });
 
 function rf(i) { if (!S.rf[i]) S.rf[i] = { day: 0, time: null, party: 2 }; return S.rf[i]; }
+
+/* ================= the calendar: Persian (Jalali) or Gregorian, six months ahead ================= */
+var HORIZON = 182, CAL = null;
+// every day from 40 days back to 40 days past the horizon, with its Jalali and Gregorian date and weekday
+function calDays() {
+  if (CAL) return CAL; CAL = [];
+  var jf = new Intl.DateTimeFormat('en-US-u-ca-persian', { year: 'numeric', month: 'numeric', day: 'numeric' });
+  for (var off = -40; off <= HORIZON + 40; off++) {
+    var d = dayOf(off), p = jf.formatToParts(d), g = function (t) { return Number(latin((p.filter(function (x) { return x.type === t; })[0] || {}).value)); };
+    CAL.push({ off: off, d: d, j: [g('year'), g('month'), g('day')], g: [d.getFullYear(), d.getMonth() + 1, d.getDate()], wd: d.getDay() });
+  }
+  return CAL;
+}
+function calDay(off) { return calDays()[off + 40]; }
+function calYmd(c, sys) { return sys === 'j' ? c.j : c.g; }
+// «شنبه ۸ آذر ۱۴۰۵ · ۲۹ نوامبر ۲۰۲۶»: the chosen calendar first, the other beside it
+function calLine(off, sys) {
+  var l = L(), c = calDay(off), jal = digits(c.j[2]) + ' ' + l.jMonths[c.j[1] - 1] + ' ' + digits(c.j[0]), gre = digits(c.g[2]) + ' ' + l.gMonths[c.g[1] - 1] + ' ' + digits(c.g[0]);
+  return dfmt(c.d, { weekday: 'long' }) + ' ' + (sys === 'j' ? jal + ' · ' + gre : gre + ' · ' + jal);
+}
+// the months that hold at least one bookable day, in order
+function calMonths(sys) {
+  var out = [], seen = {};
+  calDays().forEach(function (c) { if (c.off < 0 || c.off > HORIZON) return; var v = calYmd(c, sys), k = v[0] * 100 + v[1]; if (!seen[k]) { seen[k] = 1; out.push([v[0], v[1]]); } });
+  return out;
+}
+function calAim(sys, off) { var v = calYmd(calDay(off), sys); S.cv.sys = sys; S.cv.y = v[0]; S.cv.m = v[1]; }
+function calHTML() {
+  var l = L(), cv = S.cv, sys = cv.sys, ms = calMonths(sys), idx = -1;
+  ms.forEach(function (x, i) { if (x[0] === cv.y && x[1] === cv.m) idx = i; });
+  var years = ms.map(function (x) { return x[0]; }).filter(function (y, i, a) { return a.indexOf(y) === i; });
+  var names = sys === 'j' ? l.jMonths : l.gMonths;
+  var mOpts = names.map(function (nm, i) { var ok = ms.some(function (x) { return x[0] === cv.y && x[1] === i + 1; }); return '<option value="' + (i + 1) + '"' + (cv.m === i + 1 ? ' selected' : '') + (ok ? '' : ' disabled') + '>' + nm + '</option>'; }).join('');
+  var yOpts = years.map(function (y) { return '<option value="' + y + '"' + (cv.y === y ? ' selected' : '') + '>' + digits(y) + '</option>'; }).join('');
+  var ws = (sys === 'j' || fa()) ? 6 : 1;   // the week starts on Saturday in Persian, Monday in the Gregorian English view
+  var month = calDays().filter(function (c) { var v = calYmd(c, sys); return v[0] === cv.y && v[1] === cv.m; });
+  var lead = month.length ? (month[0].wd - ws + 7) % 7 : 0;
+  var cells = Array.apply(null, Array(lead)).map(function () { return '<span class="cblank" aria-hidden="true"></span>'; }).join('') +
+    month.map(function (c) {
+      var ok = c.off >= 0 && c.off <= HORIZON, on = c.off === cv.pick, v = calYmd(c, sys);
+      return '<button type="button" class="cday' + (c.off === 0 ? ' now' : '') + '" data-act="calDay" data-v="' + c.off + '" aria-pressed="' + on + '"' + (c.off === 0 ? ' aria-current="date"' : '') + (ok ? '' : ' disabled') + (on ? ' data-first' : '') + ' aria-label="' + esc(sep(calLine(c.off, sys))) + '">' + digits(v[2]) + '</button>';
+    }).join('');
+  return '<div class="calw"><div class="seg small cal-sys" role="radiogroup" aria-label="' + esc(l.calSys) + '">' + [['j', l.sysJ], ['g', l.sysG]].map(function (x) { var on = x[0] === sys; return '<button type="button" role="radio" data-act="calSys" data-v="' + x[0] + '" aria-checked="' + on + '"' + (on ? '' : ' tabindex="-1"') + '>' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="cal-nav"><button type="button" class="cal-step cal-prev" data-act="calStep" data-v="-1" aria-label="' + esc(l.prevM) + '"' + (idx <= 0 ? ' disabled' : '') + '><span class="chev" aria-hidden="true"></span></button>' +
+      '<select data-in="calM" aria-label="' + esc(l.calMonth) + '">' + mOpts + '</select><select data-in="calY" aria-label="' + esc(l.calYear) + '">' + yOpts + '</select>' +
+      '<button type="button" class="cal-step cal-next" data-act="calStep" data-v="1" aria-label="' + esc(l.nextM) + '"' + (idx >= ms.length - 1 ? ' disabled' : '') + '><span class="chev" aria-hidden="true"></span></button></div>' +
+    '<div class="cal"><div class="cal-wk" aria-hidden="true">' + [0, 1, 2, 3, 4, 5, 6].map(function (k) { return '<span>' + l.wk[(ws + k) % 7] + '</span>'; }).join('') + '</div>' +
+      '<div class="cal-grid">' + cells + '</div></div>' +
+    '<p class="cal-sel" aria-live="polite">' + calLine(cv.pick, sys) + '</p>' +
+    '<button type="button" class="btn solid" data-act="calOk">' + l.calPick + '</button>' +
+    '<p class="fine cal-note">' + l.calRange + '</p></div>';
+}
+// first call opens the sheet; later calls redraw it in place and keep focus on the control that was used
+function calSheet(focusSel) {
+  if (!app.classList.contains('sheet-open')) { openSheet(L().calT, calHTML()); return; }
+  $('#sheetB').innerHTML = nos(sep(calHTML()));
+  var t = focusSel && $('#sheetB ' + focusSel); if (t && !t.disabled) t.focus({ preventScroll: true });
+}
 R('m/room', { member: true, back: true, cls: 'room-page', html: function (r) {
   var l = L(), room = l.rooms[r.room], f = rf(r.room);
-  var days = '<div class="days" role="radiogroup" aria-label="' + l.day + '">' + Array.apply(null, Array(10)).map(function (_, i) {
+  var list = Array.apply(null, Array(10)).map(function (_, i) { return i; }); if (f.day > 9) list.push(f.day);
+  var days = '<div class="days" role="radiogroup" aria-label="' + l.day + '">' + list.map(function (i) {
     return '<button type="button" class="dbtn" role="radio" data-act="rday" data-v="' + i + '" aria-checked="' + (f.day === i) + '"' + (f.day === i ? '' : ' tabindex="-1"') + '><span>' + (i === 0 ? l.today : dfmt(dayOf(i), { weekday: 'short' })) + '</span><b>' + dfmt(dayOf(i), { day: 'numeric' }) + '</b><span>' + dfmt(dayOf(i), { month: 'short' }) + '</span></button>'; }).join('') + '</div>';
   var firstFree = TIMES.map(function (_, i) { return i; }).filter(function (i) { return !isFull(f.day, i, r.room); })[0];
   var times = '<div class="times" role="radiogroup" aria-label="' + l.time + '">' + TIMES.map(function (t, i) { var full = isFull(f.day, i, r.room), tab = f.time === i || (f.time == null && i === firstFree);
     return '<button type="button" class="tbtn" role="radio" data-act="rtime" data-v="' + i + '" aria-checked="' + (f.time === i) + '"' + (full ? ' disabled' : '') + (tab ? '' : ' tabindex="-1"') + '><b>' + digits(t) + '</b>' + (full ? '<span>' + l.full + '</span>' : '') + '</button>'; }).join('') + '</div>';
   var ready = f.time != null;
   return '<section class="room-hero"><div class="kb" aria-hidden="true">' + img(room[2]) + '</div><div class="veil" aria-hidden="true"></div><div class="rh-in"><p class="chno"><span>' + fill(l.chapter, digits(ZONE[r.room])) + '</span></p><h1 class="chap-h">' + room[0] + '</h1><p class="slug">' + room[3] + '</p></div></section><p class="lede room-lede">' + room[1] + '</p>' +
-    '<div class="book"><div class="blk"><h2 class="lab">' + l.day + '</h2>' + days + '</div>' +
+    '<div class="book"><div class="blk"><div class="lab-row"><h2 class="lab" id="dayL">' + l.day + '</h2><button type="button" class="tl small cal-open" data-act="calOpen" aria-describedby="dayL"><span class="cal-i" aria-hidden="true"></span>' + l.calOpen + '</button></div>' + days + '</div>' +
     '<div class="blk"><h2 class="lab">' + l.time + '</h2>' + times + '</div>' +
     '<div class="blk"><h2 class="lab">' + l.party + '</h2><div class="stepper"><button type="button" data-act="party" data-v="-1" aria-label="' + l.less + '"' + (f.party <= 1 ? ' disabled' : '') + '><span class="pm" aria-hidden="true"></span></button><output aria-live="polite">' + party(f.party) + '</output><button type="button" data-act="party" data-v="1" aria-label="' + l.more + '"' + (f.party >= 8 ? ' disabled' : '') + '><span class="pm plus" aria-hidden="true"></span></button></div></div>' +
     '<div class="hold">' + (ready ? '' : '<p class="hint" id="holdHint">' + l.pickTime + '</p>') +
     '<button type="button" class="btn ' + (ready ? 'solid' : 'line') + '" data-act="hold"' + (ready ? '' : ' aria-disabled="true" aria-describedby="holdHint"') + '>' + l.hold + '</button></div></div>';
+}, after: function (pg) {
+  var d = $('.days', pg), c = $('.dbtn[aria-checked=true]', pg); if (!d || !c) return;
+  var dr = d.getBoundingClientRect(), cr = c.getBoundingClientRect();
+  if (cr.left < dr.left || cr.right > dr.right) d.scrollLeft += fa() ? cr.left - dr.left - 24 : cr.right - dr.right + 24;
 } });
 
 /* ================= pages: events — magazine spreads ================= */
@@ -615,11 +800,21 @@ app.addEventListener('click', function (e) {
     return;
   }
   var A = {
-    back: function () { goBack(route.key.indexOf('m') === 0 ? 'm' : (route.key === 'apply' && route.step > 1 ? 'apply/' + (route.step - 1) : '')); },
+    back: function () { goBack(route.key.indexOf('m') === 0 ? 'm' : (route.key.indexOf('login/') === 0 ? 'login' : (route.key === 'apply' && route.step > 1 ? 'apply/' + (route.step - 1) : ''))); },
     close: function () { if (heldOpen) history.back(); else closeSheet(); },
     lang: function () { setLang(fa() ? 'en' : 'fa'); },
     setLang: function () { setLang(v); },
     enter: enterHouse,
+    lgMode: function () { lg().mode = v; save(); rerender(); var b = $('.page:not(.leave) [data-act=lgMode][aria-checked=true]'); if (b) b.focus({ preventScroll: true }); },
+    pwShow: function () { var i = $('#' + v), on = i.type === 'password'; i.type = on ? 'text' : 'password'; el.setAttribute('aria-pressed', String(on)); el.textContent = on ? l.hideP : l.show; },
+    lgForgot: function () { var g = lg(); if (!normPhone(g.ph, g.cc)) { fieldErr('lgPh', l.badPhone); return; } g.reset = true; g.ok = false; g.sentAt = Date.now(); save(); go('login/code'); },
+    lgEdit: function () { goBack('login'); },
+    lgResend: function () { if (el.getAttribute('aria-disabled') === 'true') return; lg().sentAt = Date.now(); save(); el.textContent = resendLabel(); el.setAttribute('aria-disabled', 'true'); toast(l.codeSent); },
+    calOpen: function () { var f = rf(route.room); S.cv = { pick: f.day }; calAim(S.calSys || (fa() ? 'j' : 'g'), f.day); save(); calSheet(); },
+    calSys: function () { S.calSys = v; calAim(v, S.cv.pick); save(); calSheet('[data-act=calSys][data-v="' + v + '"]'); },
+    calStep: function () { var ms = calMonths(S.cv.sys), k = 0; ms.forEach(function (x, i) { if (x[0] === S.cv.y && x[1] === S.cv.m) k = i; }); var t = ms[Math.max(0, Math.min(ms.length - 1, k + Number(v)))]; S.cv.y = t[0]; S.cv.m = t[1]; save(); calSheet('[data-act=calStep][data-v="' + v + '"]'); },
+    calDay: function () { S.cv.pick = Number(v); save(); calSheet('[data-act=calDay][data-v="' + v + '"]'); },
+    calOk: function () { var f = rf(route.room); f.day = S.cv.pick; if (f.time != null && isFull(f.day, f.time, route.room)) f.time = null; save(); closeSheet(false, function () { rerender(); var c = $('.page:not(.leave) .dbtn[aria-checked=true]'); if (c) c.focus({ preventScroll: true }); }); },
     apField: function () { S.ap.field = Number(v); save(); rerender(); },
     apInt: function () { S.ap.interests[v] = !S.ap.interests[v]; save(); rerender(); },
     apHow: function () { S.ap.how = Number(v); save(); rerender(); },
@@ -635,7 +830,7 @@ app.addEventListener('click', function (e) {
     hold: function () {
       var f = rf(route.room);
       if (f.time == null) { var t = $('.page:not(.leave) .tbtn:not([disabled])'); if (t) { t.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); t.focus({ preventScroll: true }); } return; }
-      openSheet(l.confirmT, '<div class="credit-roll"><p class="kicker">' + fill(l.chapter, digits(ZONE[route.room])) + '</p><p class="cr-room">' + l.rooms[route.room][0] + '</p></div><dl class="kvs">' + kv(l.date, f.day < 2 ? dayName(f.day) + (fa() ? '، ' : ', ') + dfmt(dayOf(f.day), { day: 'numeric', month: 'long' }) : dfmt(dayOf(f.day), { weekday: 'long', day: 'numeric', month: 'long' })) + kv(l.time, digits(TIMES[f.time])) + kv(l.guests, party(f.party)) + '</dl>' +
+      openSheet(l.confirmT, '<div class="credit-roll"><p class="kicker">' + fill(l.chapter, digits(ZONE[route.room])) + '</p><p class="cr-room">' + l.rooms[route.room][0] + '</p></div><dl class="kvs">' + kv(l.date, f.day < 2 ? dayName(f.day) + (fa() ? '، ' : ', ') + dfmt(dayOf(f.day), { day: 'numeric', month: 'long' }) : dmy(dayOf(f.day), { weekday: 'long', day: 'numeric', month: 'long' })) + kv(l.time, digits(TIMES[f.time])) + kv(l.guests, party(f.party)) + '</dl>' +
         '<div class="two-btn"><button type="button" class="btn line" data-act="close">' + l.change + '</button><button type="button" class="btn solid" data-act="confirm" data-first>' + l.confirm + '</button></div>');
     },
     confirm: function () {
@@ -696,7 +891,7 @@ app.addEventListener('click', function (e) {
       openSheet(l.leaveQ, '<p class="lede">' + l.leaveB + '</p><div class="two-btn"><button type="button" class="btn line" data-act="close" data-first>' + l.stay + '</button><button type="button" class="btn solid" data-act="leaveYes">' + l.leaveYes + '</button></div>');
     },
     leaveYes: function () {
-      closeSheet(false, function () { S.authed = false; S.hide = true; save(); depth = 0; history.replaceState({ i: 0 }, '', '#/'); render('back', { fade: true }); toast(l.left); });
+      closeSheet(false, function () { S.authed = false; S.hide = true; var g = lg(); g.reset = false; g.ok = false; g.sentAt = 0; save(); depth = 0; history.replaceState({ i: 0 }, '', '#/'); render('back', { fade: true }); toast(l.left); });
     }
   };
   var act = el.getAttribute('data-act');
