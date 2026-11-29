@@ -14,11 +14,17 @@ cred1: 'A private members’ club', the: 'The', vault: 'Vault', sub: 'Where valu
 enterM: 'Members — enter', request: 'Request membership', skip: 'Tap to skip', scene: 'Maryam St, Tehran', hours: '08:00 – 02:00',
 coords: '<bdi dir="ltr">35°41′ N</bdi>&nbsp;&nbsp;<bdi dir="ltr">51°25′ E</bdi>',
 // login
-loginEy: 'Member login', loginTitle: 'The door is expecting you.', loginBody: 'Sign in with the mobile number the house has on file.', notYou: 'Not a member yet? Request membership',
-modeCode: 'One-time code', modePass: 'Password', mobile: 'Mobile number', country: 'Country code', password: 'Password', show: 'Show', hideP: 'Hide', sendCode: 'Send the code', signIn: 'Sign in', forgot: 'Forgot your password?',
-badPhone: 'Enter the full mobile number.', badPass: 'Enter your password.', countries: ['Iran', 'UAE', 'Türkiye', 'UK', 'Germany', 'USA / Canada'],
-codeEy: 'Verification', codeTitle: 'Enter the code.', codeBody: 'A four-digit code was sent to %1.', editNum: 'Change the number', codeLab: 'Four-digit code', digitN: 'Digit %1 of 4', open: 'Enter', resend: 'Send the code again', resendIn: 'Send again in %1', codeSent: 'A new code is on its way.', badCode: 'Enter all four digits.', demo: 'Demonstration: any four digits open the door.',
+loginEy: 'Member login', loginTitle: 'The door is expecting you.', loginBody: 'Sign in with your username and the password you chose.', notYou: 'Not a member yet? Request membership',
+modePass: 'Password', modeCode: 'One-time code', user: 'Username', userHint: 'Your mobile, email, national ID or member number', password: 'Password', show: 'Show', hideP: 'Hide', signIn: 'Sign in', forgot: 'Forgot your password?',
+firstTime: 'First time? Sign in once with a one-time password, then choose your own in Account.',
+mobile: 'Mobile number', country: 'Country code', sendCode: 'Send the one-time password', otpNote: 'A four-digit code is sent by SMS to the mobile number the house holds for you.',
+badUser: 'Enter your mobile, email, national ID or member number.', badPhone: 'Enter the full mobile number.', badPass: 'Enter your password.', countries: ['Iran', 'UAE', 'Türkiye', 'UK', 'Germany', 'USA / Canada'],
+forgotEy: 'Password recovery', forgotTitle: 'Forgot your password?', forgotBody: 'Give the username you sign in with. The house sends a one-time code to the mobile or email on your file; then you choose a new password.',
+sendTo: 'Send the code by', viaSms: 'SMS to %1', viaMail: 'Email to %1', sendReset: 'Send the code', noAccess: 'No longer have that phone or email?',
+noAccessT: 'Recover in person', noAccessB: 'Come to reception with your membership card, or call the concierge line, open around the clock. Once the house has confirmed it is you, a one-time password is sent to your new number and you choose a new password.', callDesk: 'Call the concierge', calling: 'Connecting you to the concierge line.',
+codeEy: 'One-time password', codeTitle: 'Enter the code.', codeBody: 'A four-digit code was sent by SMS to %1.', codeBodyMail: 'A four-digit code was sent by email to %1.', editNum: 'Change the number', otherWay: 'Choose another way', codeLab: 'Four-digit code', digitN: 'Digit %1 of 4', open: 'Enter', resend: 'Send the code again', resendIn: 'Send again in %1', codeSent: 'A new code is on its way.', badCode: 'Enter all four digits.', demo: 'Demonstration: any four digits open the door.',
 newEy: 'New password', newTitle: 'Choose a new password.', newBody: 'At least six characters. The house never asks for it by phone.', newPass: 'New password', newPass2: 'Repeat the password', saveIn: 'Save and enter', badNew: 'Use at least six characters.', badMatch: 'The two passwords differ.', passSaved: 'Your new password is saved.',
+pwRow: 'Password', pwT: 'Change your password', pwB: 'Your password is yours alone: the house never asks for it, by phone or at the door.', curPass: 'Current password', badCur: 'Enter your current password.', savePw: 'Save the new password', pwChanged: 'Your password is changed.',
 loginCap: '— Maryam Street, a little after nine.', presents: 'The Vault presents', starring: 'Arash Farahani',
 // apply
 applyEy: 'Request membership', reel: 'Reel %1 of %2', next: 'Continue', send: 'Send my request', change: 'Change', sendNote: 'By sending, you accept the house rules and the privacy policy. The committee will call you; there is nothing to fill in.',
@@ -74,11 +80,17 @@ lang: 'EN', langName: 'English', back: 'بازگشت', close: 'بستن', unit: 
 cred1: 'باشگاه خصوصی اعضا', the: 'THE VAULT', vault: 'د والت', sub: 'جایی که ارزش نگه‌داشته می‌شود.',
 enterM: 'ورود اعضا', request: 'درخواست عضویت', skip: 'برای رد شدن بزنید', scene: 'خیابان مریم، تهران', hours: '۰۸:۰۰ تا ۰۲:۰۰',
 coords: '<bdi dir="ltr">۳۵°۴۱′</bdi> شمالی،&nbsp;<bdi dir="ltr">۵۱°۲۵′</bdi> شرقی',
-loginEy: 'ورود اعضا', loginTitle: 'درِ خانه منتظر شماست.', loginBody: 'با شمارهٔ موبایلی که در باشگاه ثبت شده وارد شوید.', notYou: 'هنوز عضو نیستید؟ درخواست عضویت',
-modeCode: 'کد یک‌بارمصرف', modePass: 'رمز عبور', mobile: 'شمارهٔ موبایل', country: 'کد کشور', password: 'رمز عبور', show: 'نمایش', hideP: 'پنهان', sendCode: 'ارسال کد', signIn: 'ورود', forgot: 'رمز را فراموش کرده‌اید؟',
-badPhone: 'شمارهٔ موبایل را کامل وارد کنید.', badPass: 'رمز عبور را وارد کنید.', countries: ['ایران', 'امارات', 'ترکیه', 'بریتانیا', 'آلمان', 'آمریکا / کانادا'],
-codeEy: 'کد تأیید', codeTitle: 'کد را وارد کنید.', codeBody: 'کدی چهاررقمی به %1 فرستادیم.', editNum: 'ویرایش شماره', codeLab: 'کد چهاررقمی', digitN: 'رقم %1 از ۴', open: 'ورود', resend: 'ارسال دوبارهٔ کد', resendIn: 'ارسال دوباره تا %1', codeSent: 'کد تازه فرستاده شد.', badCode: 'هر چهار رقم را وارد کنید.', demo: 'نسخهٔ نمایشی: هر چهار رقمی در را باز می‌کند.',
+loginEy: 'ورود اعضا', loginTitle: 'درِ خانه منتظر شماست.', loginBody: 'با نام کاربری و رمزی که خودتان گذاشته‌اید وارد شوید.', notYou: 'هنوز عضو نیستید؟ درخواست عضویت',
+modePass: 'رمز عبور', modeCode: 'رمز یک‌بارمصرف', user: 'نام کاربری', userHint: 'شمارهٔ موبایل، ایمیل، کد ملی یا شمارهٔ عضویت', password: 'رمز عبور', show: 'نمایش', hideP: 'پنهان', signIn: 'ورود', forgot: 'رمز را فراموش کرده‌اید؟',
+firstTime: 'بار اول است؟ یک بار با رمز یک‌بارمصرف وارد شوید و بعد از «حساب» رمز خودتان را بگذارید.',
+mobile: 'شمارهٔ موبایل', country: 'کد کشور', sendCode: 'ارسال رمز یک‌بارمصرف', otpNote: 'کدی چهاررقمی به شمارهٔ موبایلی که در باشگاه ثبت کرده‌اید پیامک می‌شود.',
+badUser: 'شمارهٔ موبایل، ایمیل، کد ملی یا شمارهٔ عضویت را وارد کنید.', badPhone: 'شمارهٔ موبایل را کامل وارد کنید.', badPass: 'رمز عبور را وارد کنید.', countries: ['ایران', 'امارات', 'ترکیه', 'بریتانیا', 'آلمان', 'آمریکا / کانادا'],
+forgotEy: 'بازیابی رمز', forgotTitle: 'رمز را فراموش کرده‌اید؟', forgotBody: 'نام کاربری‌تان را بنویسید. باشگاه کدی یک‌بارمصرف به موبایل یا ایمیل ثبت‌شدهٔ شما می‌فرستد و بعد رمز تازه می‌گذارید.',
+sendTo: 'کد را بفرستید با', viaSms: 'پیامک به %1', viaMail: 'ایمیل به %1', sendReset: 'ارسال کد', noAccess: 'دیگر به آن موبایل یا ایمیل دسترسی ندارید؟',
+noAccessT: 'بازیابی حضوری', noAccessB: 'با کارت عضویت به پذیرش بیایید، یا با خط کانسیرج که شبانه‌روزی است تماس بگیرید. وقتی باشگاه هویت شما را تأیید کرد، رمز یک‌بارمصرف به شمارهٔ تازه‌تان فرستاده می‌شود و رمز تازه می‌گذارید.', callDesk: 'تماس با کانسیرج', calling: 'در حال وصل شدن به خط کانسیرج.',
+codeEy: 'رمز یک‌بارمصرف', codeTitle: 'کد را وارد کنید.', codeBody: 'کدی چهاررقمی به %1 پیامک شد.', codeBodyMail: 'کدی چهاررقمی به ایمیل %1 فرستادیم.', editNum: 'ویرایش شماره', otherWay: 'انتخاب راه دیگر', codeLab: 'کد چهاررقمی', digitN: 'رقم %1 از ۴', open: 'ورود', resend: 'ارسال دوبارهٔ کد', resendIn: 'ارسال دوباره تا %1', codeSent: 'کد تازه فرستاده شد.', badCode: 'هر چهار رقم را وارد کنید.', demo: 'نسخهٔ نمایشی: هر چهار رقمی در را باز می‌کند.',
 newEy: 'رمز تازه', newTitle: 'رمز تازه‌ای بگذارید.', newBody: 'دست‌کم شش نویسه. باشگاه هرگز رمز را تلفنی نمی‌پرسد.', newPass: 'رمز تازه', newPass2: 'تکرار رمز', saveIn: 'ذخیره و ورود', badNew: 'دست‌کم شش نویسه بنویسید.', badMatch: 'دو رمز یکی نیستند.', passSaved: 'رمز تازه ذخیره شد.',
+pwRow: 'رمز عبور', pwT: 'تغییر رمز عبور', pwB: 'رمز فقط مال شماست: باشگاه هرگز آن را نمی‌پرسد، نه تلفنی و نه دمِ در.', curPass: 'رمز فعلی', badCur: 'رمز فعلی را وارد کنید.', savePw: 'ذخیرهٔ رمز تازه', pwChanged: 'رمز عبور عوض شد.',
 loginCap: '— خیابان مریم، کمی بعد از نه شب.', presents: 'د والت تقدیم می‌کند', starring: 'آرش فراهانی',
 applyEy: 'درخواست عضویت', reel: 'حلقهٔ %1 از %2', next: 'ادامه', send: 'ارسال درخواست', change: 'تغییر', sendNote: 'با ارسال، قوانین خانه و سیاست حریم خصوصی را می‌پذیرید. کمیته با شما تماس می‌گیرد؛ چیزی برای پر کردن نیست.',
 steps: [['کار شما چیست؟', 'نزدیک‌ترین حوزه به کارتان را انتخاب کنید.'], ['چه چیزی شما را به اینجا می‌کشد؟', 'هر چند مورد که می‌خواهید.'], ['ما را چطور پیدا کردید؟', 'عضویت با معرفی است — اما نه فقط با معرفی.'], ['آمادهٔ ارسال.', 'یک بار بخوانید. کمیته هر درخواست را می‌خواند.']],
@@ -374,21 +386,39 @@ R('', { bare: true, cls: 'title-page', html: function () {
 } });
 
 /* ================= pages: login ================= */
-/* Members sign in with the mobile number the house holds: a one-time code by SMS, or a password.
-   A forgotten password is reset through the same code. In this prototype any four digits open the door. */
+/* Members sign in with a username (mobile, email, national ID or member number) and the password they chose,
+   or with a one-time password sent by SMS. A forgotten password is reset with a one-time code sent to the
+   mobile or email on file; with neither, the member recovers in person. In this prototype any four digits work. */
 var CC = ['+98', '+971', '+90', '+44', '+49', '+1'];
 var latin = function (s) { return String(s || '').replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); };
-function lg() { if (!S.lg) S.lg = { mode: 'code', cc: '+98', ph: '', reset: false, sentAt: 0, ok: false }; return S.lg; }
+function lg() { if (!S.lg) S.lg = {}; var d = { mode: 'pass', id: '', cc: '+98', ph: '', via: 'sms', reset: false, sentAt: 0, ok: false }; for (var k in d) if (!(k in S.lg)) S.lg[k] = d[k]; return S.lg; }
 // the national number, or null: Iranian numbers are 9xxxxxxxxx once the leading 0 or 98 is dropped
 function normPhone(v, cc) {
   v = latin(v).replace(/\D/g, '');
   if (cc === '+98') { v = v.replace(/^0098/, '').replace(/^98(?=9\d{9}$)/, '').replace(/^0/, ''); return /^9\d{9}$/.test(v) ? v : null; }
   v = v.replace(/^0+/, ''); return v.length >= 6 && v.length <= 13 ? v : null;
 }
+// what kind of username was typed: mobile, email, national ID (10 digits), member number, or a plain username
+function idKind(v) {
+  v = latin(v).trim(); if (!v) return null;
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return 'mail';
+  var d = v.replace(/[\s()+-]/g, '');
+  if (/^\d+$/.test(d)) { if (normPhone(v, '+98') && /^(\+?98|0)/.test(v.replace(/\s/g, ''))) return 'mobile'; if (d.length === 10) return 'nid'; if (d.length <= 8) return 'member'; return normPhone(v, '+98') ? 'mobile' : null; }
+  return v.length >= 3 ? 'user' : null;
+}
 function phoneShow() { var g = lg(), v = normPhone(g.ph, g.cc) || ''; return g.cc + ' ' + (g.cc === '+98' ? v.slice(0, 3) + ' ' + v.slice(3, 6) + ' ' + v.slice(6) : v.replace(/(\d{3})(?=\d)/g, '$1 ')); }
+// where a reset code can go: the member's mobile and email on file, shown half hidden
+function maskMobile() { var g = lg(), m = idKind(g.id) === 'mobile' ? normPhone(g.id, '+98') : null; return '+98 9•• ••• ' + (m ? m.slice(-4) : '6789'); }
+function maskMail() { var g = lg(), v = latin(g.id).trim(); if (idKind(v) !== 'mail') return 'ar•••@•••.com'; var p = v.split('@'); return p[0].slice(0, 2) + '•••@' + p[1]; }
 function fieldErr(id, msg) {
   var e = $('#' + id + 'Err'), i = $('#' + id); if (e) e.textContent = msg ? sep(msg) : '';
   if (i) { i.setAttribute('aria-invalid', String(!!msg)); if (msg) i.focus(); }
+}
+function idField() {
+  var l = L();
+  return '<div class="field"><label class="lab" for="lgId">' + l.user + '</label>' +
+    '<input id="lgId" data-in="id" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="auto" maxlength="64" value="' + esc(lg().id) + '" aria-describedby="lgIdHint lgIdErr">' +
+    '<p class="hint-f" id="lgIdHint">' + l.userHint + '</p><p class="err" id="lgIdErr" role="alert"></p></div>';
 }
 function phoneField(ac) {
   var l = L(), g = lg();
@@ -397,10 +427,10 @@ function phoneField(ac) {
     '<input id="lgPh" data-in="ph" type="tel" inputmode="tel" autocomplete="' + ac + '" placeholder="912 345 6789" maxlength="20" value="' + esc(g.ph) + '" aria-describedby="lgPhErr"></div>' +
     '<p class="err" id="lgPhErr" role="alert"></p></div>';
 }
-function passField(id, label, ac) {
+function passField(id, label, ac, first) {
   var l = L();
   return '<div class="field"><label class="lab" for="' + id + '">' + label + '</label><div class="pw">' +
-    '<input id="' + id + '" data-in="pw" type="password" autocomplete="' + ac + '" aria-describedby="' + id + 'Err">' +
+    '<input id="' + id + '" data-in="pw" type="password" autocomplete="' + ac + '" aria-describedby="' + id + 'Err"' + (first ? ' data-first' : '') + '>' +
     '<button type="button" class="tl small" data-act="pwShow" data-v="' + id + '" aria-controls="' + id + '" aria-pressed="false">' + l.show + '</button></div>' +
     '<p class="err" id="' + id + 'Err" role="alert"></p></div>';
 }
@@ -409,22 +439,36 @@ function still(photo, inner) {
     '<div class="still-copy">' + inner + '</div></section>';
 }
 R('login', { back: true, cls: 'login-page', html: function () {
-  var l = L(), g = lg(), code = g.mode !== 'pass';
+  var l = L(), g = lg(), pass = g.mode !== 'code';
   return still('open-door', '<p class="kicker">' + l.loginEy + '</p><h1 class="display">' + l.loginTitle + '</h1><p class="lede">' + l.loginBody + '</p>' +
-    '<div class="seg lg-mode" role="radiogroup" aria-label="' + esc(l.loginEy) + '">' + [['code', l.modeCode], ['pass', l.modePass]].map(function (m) { var on = (m[0] === 'code') === code; return '<button type="button" role="radio" data-act="lgMode" data-v="' + m[0] + '" aria-checked="' + on + '"' + (on ? '' : ' tabindex="-1"') + '>' + m[1] + '</button>'; }).join('') + '</div>' +
-    '<form class="lg-form" data-form="' + (code ? 'lgSend' : 'lgPass') + '" novalidate>' + phoneField(code ? 'tel-national' : 'username') + (code ? '' : passField('lgPw', l.password, 'current-password')) +
-      '<button type="submit" class="btn solid">' + (code ? l.sendCode : l.signIn) + '</button>' +
-      (code ? '' : '<button type="button" class="tl small" data-act="lgForgot">' + l.forgot + '</button>') + '</form>' +
+    '<div class="seg lg-mode" role="radiogroup" aria-label="' + esc(l.loginEy) + '">' + [['pass', l.modePass], ['code', l.modeCode]].map(function (m) { var on = (m[0] === 'pass') === pass; return '<button type="button" role="radio" data-act="lgMode" data-v="' + m[0] + '" aria-checked="' + on + '"' + (on ? '' : ' tabindex="-1"') + '>' + m[1] + '</button>'; }).join('') + '</div>' +
+    (pass
+      ? '<form class="lg-form" data-form="lgPass" novalidate>' + idField() + passField('lgPw', l.password, 'current-password') +
+          '<button type="submit" class="btn solid">' + l.signIn + '</button>' +
+          '<button type="button" class="tl small" data-go="login/forgot">' + l.forgot + '</button></form>' +
+        '<p class="fine first">' + l.firstTime + '</p>'
+      : '<form class="lg-form" data-form="lgSend" novalidate>' + phoneField('tel-national') +
+          '<p class="fine">' + l.otpNote + '</p><button type="submit" class="btn solid">' + l.sendCode + '</button></form>') +
     '<button type="button" class="tl" data-go="apply/1">' + l.notYou + '</button>' +
     '<p class="caption">' + l.loginCap + '</p>');
+} });
+R('login/forgot', { back: true, cls: 'login-page', html: function () {
+  var l = L(), g = lg();
+  return still('jibdoor', '<p class="kicker">' + l.forgotEy + '</p><h1 class="display">' + l.forgotTitle + '</h1><p class="lede">' + l.forgotBody + '</p>' +
+    '<form class="lg-form" data-form="lgReset" novalidate>' + idField() +
+      '<div class="field"><p class="lab" id="viaL">' + l.sendTo + '</p><div class="opts via" role="radiogroup" aria-labelledby="viaL">' +
+        [['sms', fill(l.viaSms, '<bdi dir="ltr">' + digits(maskMobile()) + '</bdi>')], ['mail', fill(l.viaMail, '<bdi dir="ltr">' + maskMail() + '</bdi>')]].map(function (x) { return opt('lgVia', x[0], g.via === x[0], '', true, g.via === x[0] ? '' : ' tabindex="-1"').replace('<span></span>', '<span>' + x[1] + '</span>'); }).join('') + '</div></div>' +
+      '<button type="submit" class="btn solid">' + l.sendReset + '</button></form>' +
+    '<button type="button" class="tl small" data-act="noAccess">' + l.noAccess + '</button>');
 } });
 var otpT = null;
 function resendLabel() { var s = 30 - Math.floor((Date.now() - lg().sentAt) / 1000); return s > 0 ? fill(L().resendIn, digits('0:' + (s < 10 ? '0' : '') + s)) : L().resend; }
 R('login/code', { back: true, cls: 'login-page code-page', html: function () {
-  var l = L();
-  return still('seal', '<p class="kicker">' + l.codeEy + '</p><h1 class="display">' + l.codeTitle + '</h1>' +
-    '<p class="lede">' + fill(l.codeBody, '<bdi dir="ltr">' + digits(phoneShow()) + '</bdi>') + '</p>' +
-    '<button type="button" class="tl small edit" data-act="lgEdit">' + l.editNum + '</button>' +
+  var l = L(), g = lg(), mail = g.reset && g.via === 'mail';
+  var to = g.reset ? (mail ? maskMail() : digits(maskMobile())) : digits(phoneShow());
+  return still('seal', '<p class="kicker">' + (g.reset ? l.forgotEy : l.codeEy) + '</p><h1 class="display">' + l.codeTitle + '</h1>' +
+    '<p class="lede">' + fill(mail ? l.codeBodyMail : l.codeBody, '<bdi dir="ltr">' + to + '</bdi>') + '</p>' +
+    '<button type="button" class="tl small edit" data-act="lgEdit">' + (g.reset ? l.otherWay : l.editNum) + '</button>' +
     '<form class="lg-form" data-form="lgCode" novalidate><p class="lab otp-lab" id="otpL">' + l.codeLab + '</p>' +
       '<div class="otp" role="group" aria-labelledby="otpL" dir="ltr">' + [0, 1, 2, 3].map(function (i) { return '<input id="' + (i ? 'otp' + i : 'otp') + '" data-otp="' + i + '" type="text" inputmode="numeric" autocomplete="' + (i ? 'off' : 'one-time-code') + '" aria-label="' + esc(fill(l.digitN, digits(i + 1))) + '"' + (i ? '' : ' aria-describedby="otpErr"') + '>'; }).join('') + '</div>' +
       '<p class="err" id="otpErr" role="alert"></p>' +
@@ -442,14 +486,20 @@ R('login/new', { back: true, cls: 'login-page', html: function () {
     '<form class="lg-form" data-form="lgNew" novalidate>' + passField('lgN1', l.newPass, 'new-password') + passField('lgN2', l.newPass2, 'new-password') +
     '<button type="submit" class="btn solid">' + l.saveIn + '</button></form>');
 } });
+function newPassOk(a, b) {
+  if ($('#' + a).value.length < 6) { fieldErr(a, L().badNew); return false; }
+  if ($('#' + a).value !== $('#' + b).value) { fieldErr(b, L().badMatch); return false; }
+  return true;
+}
 // forms: Enter in any field sends, as the button does
 var FORMS = {
-  lgSend: function () { var g = lg(); if (!normPhone(g.ph, g.cc)) { fieldErr('lgPh', L().badPhone); return; } g.reset = false; g.ok = false; g.sentAt = Date.now(); save(); go('login/code'); },
   lgPass: function () {
-    var g = lg(); if (!normPhone(g.ph, g.cc)) { fieldErr('lgPh', L().badPhone); return; }
+    if (!idKind(lg().id)) { fieldErr('lgId', L().badUser); return; }
     if (!$('#lgPw').value) { fieldErr('lgPw', L().badPass); return; }
     enterHouse();
   },
+  lgSend: function () { var g = lg(); if (!normPhone(g.ph, g.cc)) { fieldErr('lgPh', L().badPhone); return; } g.reset = false; g.ok = false; g.sentAt = Date.now(); save(); go('login/code'); },
+  lgReset: function () { var g = lg(); if (!idKind(g.id)) { fieldErr('lgId', L().badUser); return; } g.reset = true; g.ok = false; g.sentAt = Date.now(); save(); go('login/code'); },
   lgCode: function () {
     var code = $$('[data-otp]').map(function (i) { return latin(i.value).replace(/\D/g, ''); }).join('');
     if (code.length < 4) { fieldErr('otp', L().badCode); var e = $$('[data-otp]').filter(function (i) { return !i.value; })[0]; if (e) e.focus(); return; }
@@ -457,15 +507,24 @@ var FORMS = {
     enterHouse();
   },
   lgNew: function () {
-    var a = $('#lgN1').value, b = $('#lgN2').value;
-    if (a.length < 6) { fieldErr('lgN1', L().badNew); return; }
-    if (a !== b) { fieldErr('lgN2', L().badMatch); return; }
+    if (!newPassOk('lgN1', 'lgN2')) return;
     var g = lg(); g.reset = false; g.ok = false; save(); toast(L().passSaved); enterHouse();
+  },
+  pwChange: function () {
+    if (!$('#pwC0').value) { fieldErr('pwC0', L().badCur); return; }
+    if (!newPassOk('pwC1', 'pwC2')) return;
+    closeSheet(false, function () { toast(L().pwChanged); });
   }
 };
 app.addEventListener('submit', function (e) { e.preventDefault(); if (busy) return; var f = FORMS[e.target.getAttribute('data-form')]; if (f) f(); });
 app.addEventListener('input', function (e) {
   var t = e.target, k = t.getAttribute('data-in');
+  if (k === 'id') {
+    lg().id = t.value; save(); if (t.getAttribute('aria-invalid') === 'true') fieldErr('lgId', '');
+    // on the recovery page the half-hidden mobile and email follow what is typed
+    var v = $$('.via .opt span:last-child'); if (v.length === 2) { v[0].innerHTML = fill(L().viaSms, '<bdi dir="ltr">' + digits(maskMobile()) + '</bdi>'); v[1].innerHTML = fill(L().viaMail, '<bdi dir="ltr">' + maskMail() + '</bdi>'); }
+    return;
+  }
   if (k === 'ph') { lg().ph = t.value; save(); if (t.getAttribute('aria-invalid') === 'true') fieldErr('lgPh', ''); return; }
   if (k === 'pw') { if (t.getAttribute('aria-invalid') === 'true') fieldErr(t.id, ''); return; }
   if (!t.hasAttribute('data-otp')) return;
@@ -725,6 +784,7 @@ R('m/account', { member: true, back: true, cls: 'acc-page', html: function () {
     '<section aria-labelledby="sH"><h2 class="lab" id="sH">' + l.settings + '</h2><ul class="setl">' +
       '<li class="langrow"><span>' + l.language + '</span><div class="seg small" role="group" aria-label="' + l.language + '"><button type="button" data-act="setLang" data-v="en" lang="en" aria-pressed="' + !fa() + '">English</button><button type="button" data-act="setLang" data-v="fa" lang="fa" aria-pressed="' + fa() + '">فارسی</button></div></li>' +
       l.notifs.map(function (x, i) { return sw('notif', S.notif[i], l.notif + ' · ' + x, i); }).join('') +
+      '<li><button type="button" class="sw" data-act="pwChange"><span>' + l.pwRow + '</span><span class="go" aria-hidden="true"></span></button></li>' +
       '<li><button type="button" class="sw" data-go="m/rules"><span>' + l.rules + '</span><span class="go" aria-hidden="true"></span></button></li></ul></section>' +
     '<button type="button" class="btn ghost leave" data-act="leave">' + l.leave + '</button>';
 } });
@@ -751,7 +811,7 @@ function closeSheet(fromPop, then) {
 }
 sheet.addEventListener('keydown', function (e) {
   if (e.key !== 'Tab') return;
-  var f = $$('button:not([disabled]):not([tabindex="-1"]),[href],[tabindex]:not([tabindex="-1"])', sheet).filter(function (x) { return x.offsetParent !== null; });
+  var f = $$('button:not([disabled]):not([tabindex="-1"]),input:not([disabled]),select:not([disabled]),[href],[tabindex]:not([tabindex="-1"])', sheet).filter(function (x) { return x.offsetParent !== null; });
   if (!f.length) return; var a = f[0], z = f[f.length - 1];
   if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
 });
@@ -807,7 +867,10 @@ app.addEventListener('click', function (e) {
     enter: enterHouse,
     lgMode: function () { lg().mode = v; save(); rerender(); var b = $('.page:not(.leave) [data-act=lgMode][aria-checked=true]'); if (b) b.focus({ preventScroll: true }); },
     pwShow: function () { var i = $('#' + v), on = i.type === 'password'; i.type = on ? 'text' : 'password'; el.setAttribute('aria-pressed', String(on)); el.textContent = on ? l.hideP : l.show; },
-    lgForgot: function () { var g = lg(); if (!normPhone(g.ph, g.cc)) { fieldErr('lgPh', l.badPhone); return; } g.reset = true; g.ok = false; g.sentAt = Date.now(); save(); go('login/code'); },
+    lgVia: function () { lg().via = v; save(); pick('.page:not(.leave) [data-act="lgVia"]', el); },
+    noAccess: function () { openSheet(l.noAccessT, '<p class="lede">' + l.noAccessB + '</p><div class="stack"><button type="button" class="btn solid" data-act="callDesk" data-first>' + l.callDesk + '</button><button type="button" class="btn ghost" data-act="close">' + l.close + '</button></div>'); },
+    callDesk: function () { closeSheet(false, function () { toast(l.calling); }); },
+    pwChange: function () { openSheet(l.pwT, '<form class="lg-form" data-form="pwChange" novalidate><p class="lede">' + l.pwB + '</p>' + passField('pwC0', l.curPass, 'current-password') + passField('pwC1', l.newPass, 'new-password') + passField('pwC2', l.newPass2, 'new-password') + '<button type="submit" class="btn solid">' + l.savePw + '</button></form>'); },
     lgEdit: function () { goBack('login'); },
     lgResend: function () { if (el.getAttribute('aria-disabled') === 'true') return; lg().sentAt = Date.now(); save(); el.textContent = resendLabel(); el.setAttribute('aria-disabled', 'true'); toast(l.codeSent); },
     calOpen: function () { var f = rf(route.room); S.cv = { pick: f.day }; calAim(S.calSys || (fa() ? 'j' : 'g'), f.day); save(); calSheet(); },

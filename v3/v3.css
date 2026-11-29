@@ -630,6 +630,12 @@ bdi{unicode-bidi:isolate}
 .err::before{content:"";display:inline-block;width:14px;height:1px;margin-inline-end:10px;vertical-align:middle;background:var(--ivory)}
 .err:empty{display:none}
 .lg-form>.btn{margin-top:var(--s3)}
+.hint-f{margin:8px 0 0;font-size:var(--fs-s);line-height:1.6;color:var(--faint)}
+.lg-form .fine{margin-top:var(--s2)}
+.still-copy .fine.first{margin-top:var(--s2);text-align:center}
+.field .opts{margin-top:0}
+.via .opt{min-height:52px;font-family:var(--txt);font-size:var(--fs-b);line-height:1.5}
+.sheet .lg-form .field:first-of-type{margin-top:var(--s2)}
 .still-copy .lg-form .tl.small{margin-top:8px}
 .still-copy .lg-form+.tl{margin-top:var(--s2)}
 .code-page .tl.edit{align-self:flex-start;margin-top:0}
